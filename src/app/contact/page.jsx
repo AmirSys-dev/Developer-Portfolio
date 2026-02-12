@@ -168,19 +168,20 @@ export default function Contact() {
                         <div className={styles.contactCard}>
                             <div className={styles.contactNumber}>01</div>
                             <h3>Email</h3>
-                            <a href="mailto:amiruddinnh122@gmail.com">amiruddinnh122@gmail.com</a>
+                            <a href="mailto:nbcgggh0@gmail.com">nbcgggh0@gmail.com</a>
+                            <a href="mailto:cexistoreteam@gmail.com" style={{ marginTop: '5px', fontSize: '0.9em', opacity: 0.8 }}>cexistoreteam@gmail.com</a>
                         </div>
 
                         <div className={styles.contactCard}>
                             <div className={styles.contactNumber}>02</div>
                             <h3>Phone</h3>
-                            <a href="tel:+6285761154275">+62 857 6115 4275</a>
+                            <a href="tel:+601171341399">+60 11-7134 1399</a>
                         </div>
 
                         <div className={styles.contactCard}>
                             <div className={styles.contactNumber}>03</div>
                             <h3>WhatsApp</h3>
-                            <a href="https://wa.me/6285761154275" target="_blank" rel="noopener noreferrer">
+                            <a href="https://wa.me/601171341399" target="_blank" rel="noopener noreferrer">
                                 Message on WhatsApp
                             </a>
                         </div>
@@ -188,15 +189,15 @@ export default function Contact() {
                         <div className={styles.contactCard}>
                             <div className={styles.contactNumber}>04</div>
                             <h3>Telegram</h3>
-                            <a href="https://t.me/amir1dev" target="_blank" rel="noopener noreferrer">
-                                @amir1dev
+                            <a href="https://t.me/colebrs" target="_blank" rel="noopener noreferrer">
+                                @colebrs
                             </a>
                         </div>
 
                         <div className={styles.locationInfo}>
                             <h3>Location</h3>
-                            <p>Makassar, Indonesia 🇮🇩</p>
-                            <p className={styles.timezone}>UTC+8 (WITA)</p>
+                            <p>Malaysia 🇲🇾</p>
+                            <p className={styles.timezone}>UTC+8 (MYT)</p>
                         </div>
                     </motion.div>
                 </div>
