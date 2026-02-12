@@ -7,7 +7,7 @@ const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 );
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY || 're_build_placeholder');
 
 // Allowed admin emails - HARDCODED FOR SECURITY MVP
 const ALLOWED_EMAILS = [
