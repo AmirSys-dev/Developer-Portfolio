@@ -65,6 +65,7 @@
     width: 100%;
 }
 
+/* Burger - hidden on desktop, shown on mobile */
 .burger {
     display: none;
     flex-direction: column;
@@ -73,6 +74,7 @@
     border: none;
     cursor: pointer;
     padding: 5px;
+    z-index: 10001;
 }
 
 .burger span {
@@ -94,22 +96,15 @@
     transform: rotate(-45deg) translate(7px, -6px);
 }
 
+/* Mobile menu - controlled by Framer Motion, NOT by display:none */
 .mobile {
-    display: none;
+    display: flex;
     flex-direction: column;
-    padding: 20px 5%;
+    padding: 30px 5%;
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(20px);
     border-top: 1px solid rgba(0, 0, 0, 0.05);
-    position: fixed;
-    top: 70px;
-    /* Adjust based on navbar height */
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(100vh - 70px);
-    overflow-y: auto;
-    z-index: 9998;
+    overflow: hidden;
 }
 
 .mobileLink {
@@ -128,6 +123,7 @@
     color: var(--color-primary);
 }
 
+/* ===== MOBILE BREAKPOINT ===== */
 @media (max-width: 968px) {
     .desktop {
         display: none;
@@ -137,7 +133,19 @@
         display: flex;
     }
 
-    .mobile {
-        display: flex;
+    .container {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+    .mobileLink {
+        font-size: 1.2rem;
+        padding: 12px 0;
     }
 }

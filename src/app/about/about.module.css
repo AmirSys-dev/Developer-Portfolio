@@ -16,6 +16,7 @@
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 80px;
+    max-width: 1400px;
     margin: 0 auto;
     align-items: center;
 }
@@ -443,5 +444,96 @@
         text-align: left !important;
         font-size: 2rem;
         margin-bottom: 10px;
+    }
+
+    .storyGrid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .achievementsGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .skillsGrid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .content {
+        padding: 40px 5%;
+    }
+
+    .sectionTitle {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .story,
+    .achievements,
+    .journey,
+    .skills {
+        margin-bottom: 60px;
+    }
+
+    .storyBlock {
+        padding: 25px;
+    }
+
+    .achievementCard {
+        padding: 25px 15px;
+    }
+
+    .skillCategory {
+        padding: 25px;
+    }
+
+    .team {
+        padding: 40px 20px;
+    }
+
+    .teamName {
+        font-size: 2rem;
+    }
+
+    .teamLogo {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 80px 5% 40px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .imageWrapper {
+        width: 220px;
+        height: 220px;
+    }
+
+    .achievementsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievementNumber {
+        font-size: 2rem;
+    }
+
+    .content {
+        padding: 30px 4%;
+    }
+
+    .journeyContent {
+        padding: 20px;
+    }
+
+    .journeyItem {
+        margin-bottom: 40px;
     }
 }

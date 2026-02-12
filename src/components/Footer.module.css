@@ -12,9 +12,23 @@
 }
 
 @media (max-width: 768px) {
+    .footer {
+        padding: 60px 5% 30px;
+    }
+
     .top {
         grid-template-columns: 1fr;
-        gap: 60px;
+        gap: 40px;
+    }
+
+    .bottom {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .socials {
+        justify-content: center;
     }
 }
 

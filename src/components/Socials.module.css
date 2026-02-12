@@ -64,8 +64,17 @@
 }
 
 @media (max-width: 768px) {
+    .socials {
+        padding: 60px 5%;
+    }
+
+    .title {
+        margin-bottom: 40px;
+    }
+
     .grid {
         grid-template-columns: 1fr;
-        max-width: 400px;
+        max-width: 100%;
+        gap: 15px;
     }
 }

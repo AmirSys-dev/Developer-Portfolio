@@ -12,6 +12,17 @@
     margin: 0 auto;
 }
 
+@media (max-width: 768px) {
+    .stats {
+        padding: 60px 5%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
 .card {
     background: var(--color-bg);
     padding: 50px 30px;

@@ -258,8 +258,16 @@
 }
 
 @media (max-width: 768px) {
+    .content {
+        padding: 40px 5%;
+    }
+
     .project {
-        padding: 30px;
+        padding: 25px;
+    }
+
+    .projectTitle {
+        font-size: 1.8rem;
     }
 
     .projectHeader {
@@ -274,5 +282,36 @@
 
     .stats {
         width: 100%;
+    }
+
+    .achievements ul {
+        grid-template-columns: 1fr;
+    }
+
+    .statValue {
+        font-size: 1.4rem;
+    }
+
+    .techTag {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .project {
+        padding: 20px;
+    }
+
+    .projectTitle {
+        font-size: 1.5rem;
+    }
+
+    .description {
+        font-size: 1rem;
     }
 }

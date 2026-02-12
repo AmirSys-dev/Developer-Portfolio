@@ -13,6 +13,14 @@ const statusMessages = [
 export default function DynamicIsland() {
     const [expanded, setExpanded] = useState(false);
     const [currentStatus, setCurrentStatus] = useState(0);
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 768);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -21,13 +29,16 @@ export default function DynamicIsland() {
         return () => clearInterval(interval);
     }, []);
 
+    const expandedWidth = isMobile ? Math.min(window.innerWidth - 40, 340) : 340;
+    const compactWidth = isMobile ? 160 : 180;
+
     return (
         <>
             <motion.div
                 className={styles.island}
                 onClick={() => setExpanded(!expanded)}
                 animate={{
-                    width: expanded ? 340 : 180,
+                    width: expanded ? expandedWidth : compactWidth,
                     height: expanded ? 200 : 38,
                     borderRadius: expanded ? 24 : 20
                 }}

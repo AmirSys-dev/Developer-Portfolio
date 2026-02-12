@@ -86,3 +86,36 @@
     font-weight: 700;
     color: rgba(0, 105, 148, 0.05);
 }
+
+@media (max-width: 480px) {
+    .container {
+        padding: 80px 4% 40px;
+    }
+
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .card {
+        padding: 25px 20px;
+    }
+
+    .icon {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+
+    .cardTitle {
+        font-size: 1.4rem;
+    }
+
+    .desc {
+        font-size: 0.9rem;
+    }
+
+    .number {
+        font-size: 2.5rem;
+        top: 15px;
+        right: 15px;
+    }
+}

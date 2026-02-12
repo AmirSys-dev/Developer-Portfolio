@@ -3,12 +3,16 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 4rem 2rem;
-    color: #fff;
+    /* Use theme-aware dark background so text is visible */
+    background: linear-gradient(135deg, #0B1215 0%, #001a2e 50%, #003d5c 100%);
+    border-radius: 32px;
+    color: #f0f4f8;
 }
 
 @media (max-width: 480px) {
     .container {
         padding: 2rem 1rem;
+        border-radius: 0;
     }
 }
 
@@ -17,7 +21,7 @@
     font-size: 2.5rem;
     margin-bottom: 3rem;
     font-weight: 700;
-    background: linear-gradient(to right, #fff, #aaa);
+    background: linear-gradient(to right, #fff, #94B0C0);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -25,12 +29,12 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 2rem;
 }
 
 .card {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
     padding: 2rem;
@@ -42,8 +46,8 @@
 
 .card:hover {
     transform: translateY(-5px);
-    border-color: rgba(0, 255, 255, 0.3);
-    box-shadow: 0 10px 30px -10px rgba(0, 255, 255, 0.1);
+    border-color: rgba(0, 224, 255, 0.4);
+    box-shadow: 0 10px 30px -10px rgba(0, 224, 255, 0.2);
 }
 
 .cardHeader {
@@ -56,7 +60,7 @@
 .currency {
     font-size: 1.2rem;
     font-weight: 600;
-    color: #aaa;
+    color: #94B0C0;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -69,12 +73,14 @@
 .icon {
     width: 40px;
     height: 40px;
-    background: rgba(0, 255, 255, 0.1);
+    background: rgba(0, 224, 255, 0.12);
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #00ffff;
+    color: #00E0FF;
+    font-weight: 700;
+    font-size: 1.1rem;
 }
 
 .amount {
@@ -83,28 +89,29 @@
     margin-bottom: 0.5rem;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
+    color: #f0f4f8;
 }
 
 .rate {
     font-size: 0.9rem;
-    color: #666;
+    color: #5A7B8C;
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.change positive {
+.change.positive {
     color: #00ff88;
 }
 
-.change negative {
+.change.negative {
     color: #ff4444;
 }
 
 .updated {
     margin-top: 1rem;
     font-size: 0.8rem;
-    color: #444;
+    color: #5A7B8C;
     text-align: right;
     display: flex;
     align-items: center;
@@ -138,6 +145,12 @@
 }
 
 @media (max-width: 768px) {
+    .container {
+        padding: 2rem 1rem;
+        border-radius: 20px;
+        margin: 0 10px;
+    }
+
     .title {
         font-size: 1.5rem;
         margin-bottom: 2rem;
@@ -149,6 +162,25 @@
     }
 
     .amount {
-        font-size: 2rem;
+        font-size: 1.8rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .amount {
+        font-size: 1.5rem;
+    }
+
+    .currency {
+        font-size: 1rem;
     }
 }

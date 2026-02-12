@@ -266,3 +266,42 @@
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 80px 5% 40px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .content {
+        padding: 40px 4%;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .postTitle {
+        font-size: 1.3rem;
+    }
+
+    .excerpt {
+        font-size: 0.9rem;
+    }
+
+    .cta {
+        padding: 30px 20px;
+    }
+
+    .cta h2 {
+        font-size: 1.5rem;
+    }
+
+    .filterBtn {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+    }
+}
