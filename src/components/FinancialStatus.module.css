@@ -3,10 +3,11 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 4rem 2rem;
-    /* Use theme-aware dark background so text is visible */
-    background: linear-gradient(135deg, #0B1215 0%, #001a2e 50%, #003d5c 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
     border-radius: 32px;
-    color: #f0f4f8;
+    color: var(--color-text-main);
+    box-shadow: 0 20px 40px rgba(0, 105, 148, 0.05);
+    border: 1px solid rgba(0, 105, 148, 0.1);
 }
 
 @media (max-width: 480px) {
@@ -21,10 +22,8 @@
     font-size: 2.5rem;
     margin-bottom: 3rem;
     font-weight: 700;
-    background: linear-gradient(to right, #fff, #94B0C0);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
 }
 
 .grid {
@@ -34,20 +33,19 @@
 }
 
 .card {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #ffffff;
+    border: 1px solid rgba(0, 105, 148, 0.1);
     border-radius: 20px;
     padding: 2rem;
-    backdrop-filter: blur(10px);
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     position: relative;
     overflow: hidden;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    border-color: rgba(0, 224, 255, 0.4);
-    box-shadow: 0 10px 30px -10px rgba(0, 224, 255, 0.2);
+    border-color: var(--color-accent);
+    box-shadow: 0 15px 30px rgba(0, 105, 148, 0.1);
 }
 
 .cardHeader {
@@ -60,7 +58,7 @@
 .currency {
     font-size: 1.2rem;
     font-weight: 600;
-    color: #94B0C0;
+    color: var(--color-text-secondary);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -73,12 +71,12 @@
 .icon {
     width: 40px;
     height: 40px;
-    background: rgba(0, 224, 255, 0.12);
+    background: rgba(0, 224, 255, 0.1);
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #00E0FF;
+    color: var(--color-primary);
     font-weight: 700;
     font-size: 1.1rem;
 }
@@ -89,29 +87,29 @@
     margin-bottom: 0.5rem;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
-    color: #f0f4f8;
+    color: var(--color-text-main);
 }
 
 .rate {
     font-size: 0.9rem;
-    color: #5A7B8C;
+    color: var(--color-text-muted);
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
 .change.positive {
-    color: #00ff88;
+    color: #00c853;
 }
 
 .change.negative {
-    color: #ff4444;
+    color: #ff3d00;
 }
 
 .updated {
     margin-top: 1rem;
     font-size: 0.8rem;
-    color: #5A7B8C;
+    color: var(--color-text-muted);
     text-align: right;
     display: flex;
     align-items: center;
@@ -122,7 +120,7 @@
 .pulse {
     width: 8px;
     height: 8px;
-    background-color: #00ff88;
+    background-color: #00c853;
     border-radius: 50%;
     animation: pulse 1.5s infinite;
 }
@@ -130,17 +128,17 @@
 @keyframes pulse {
     0% {
         transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7);
+        box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7);
     }
 
     70% {
         transform: scale(1);
-        box-shadow: 0 0 0 10px rgba(0, 255, 136, 0);
+        box-shadow: 0 0 0 10px rgba(0, 200, 83, 0);
     }
 
     100% {
         transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 255, 136, 0);
+        box-shadow: 0 0 0 0 rgba(0, 200, 83, 0);
     }
 }
 
@@ -152,7 +150,7 @@
     }
 
     .title {
-        font-size: 1.5rem;
+        font-size: 1.8rem;
         margin-bottom: 2rem;
     }
 
@@ -162,7 +160,7 @@
     }
 
     .amount {
-        font-size: 1.8rem;
+        font-size: 2rem;
     }
 
     .card {
@@ -177,7 +175,7 @@
     }
 
     .amount {
-        font-size: 1.5rem;
+        font-size: 1.8rem;
     }
 
     .currency {
