@@ -37,6 +37,8 @@ export default function FinancialStatus() {
   // Fetch initial balance and subscribe to changes
   useEffect(() => {
     const fetchBalance = async () => {
+      if (!supabase) return;
+
       const { data, error } = await supabase
         .from('financial_records')
         .select('balance_usd')
@@ -51,6 +53,8 @@ export default function FinancialStatus() {
 
     fetchBalance();
 
+    if (!supabase) return;
+
     const channel = supabase
       .channel('financial_records')
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'financial_records' }, (payload) => {
@@ -61,7 +65,7 @@ export default function FinancialStatus() {
       .subscribe();
 
     return () => {
-      supabase.removeChannel(channel);
+      if (supabase) supabase.removeChannel(channel);
     };
   }, []);
 
