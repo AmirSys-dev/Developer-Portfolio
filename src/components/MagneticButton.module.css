@@ -1,0 +1,39 @@
+.magneticButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.magneticButton::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.magneticButton:hover::before {
+    opacity: 1;
+}
+
+.magneticButton:hover {
+    box-shadow: 0 10px 40px rgba(0, 224, 255, 0.3);
+}
+
+.magneticButton>* {
+    position: relative;
+    z-index: 1;
+}

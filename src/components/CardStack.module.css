@@ -1,0 +1,13 @@
+.stack {
+    position: relative;
+    padding: 20px;
+}
+
+.card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    cursor: pointer;
+}

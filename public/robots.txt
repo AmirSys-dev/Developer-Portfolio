@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amiruddin.dev/sitemap.xml
+
+# Disallow common non-public paths
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/

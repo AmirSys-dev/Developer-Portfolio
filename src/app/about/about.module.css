@@ -1,0 +1,412 @@
+.container {
+    min-height: 100vh;
+    background: var(--color-bg);
+    padding-top: 80px;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 150px 5% 100px;
+    background: var(--color-surface);
+}
+
+.heroGrid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.heroText {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.labelBox {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.labelLine {
+    width: 50px;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+.label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 900;
+    color: var(--color-text-main);
+    margin: 0;
+    letter-spacing: 0.08em;
+    line-height: 0.95;
+}
+
+.intro {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    letter-spacing: 0.15em;
+    line-height: 1.8;
+    font-weight: 600;
+}
+
+.heroImage {
+    display: flex;
+    justify-content: center;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 350px;
+    height: 350px;
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+}
+
+.imageOutline {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--color-primary);
+    border-radius: 24px;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.content {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sectionTitle {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--color-text-main);
+    margin: 0 0 50px;
+    letter-spacing: 0.1em;
+    text-align: center;
+}
+
+.story {
+    margin-bottom: 120px;
+}
+
+.storyGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.storyBlock {
+    background: var(--color-surface);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid rgba(0, 105, 148, 0.1);
+}
+
+.storyBlock h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 15px;
+}
+
+.storyBlock p {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    margin: 0;
+}
+
+.achievements {
+    margin-bottom: 120px;
+}
+
+.achievementsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    perspective: 1500px;
+}
+
+.achievementCard {
+    background: var(--color-surface);
+    padding: 50px 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid rgba(0, 105, 148, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-style: preserve-3d;
+}
+
+.achievementCard:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 25px 80px rgba(0, 105, 148, 0.25);
+}
+
+.achievementNumber {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+
+.achievementLabel {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.achievementDesc {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.journey {
+    margin-bottom: 120px;
+}
+
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--color-primary), rgba(0, 105, 148, 0.1));
+}
+
+.journeyItem {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 80px;
+    position: relative;
+}
+
+.journeyItem::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    border: 5px solid var(--color-bg);
+    z-index: 2;
+}
+
+.journeyItem:nth-child(odd) {
+    direction: ltr;
+}
+
+.journeyItem:nth-child(even) {
+    direction: rtl;
+}
+
+.journeyYear {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--color-primary);
+    opacity: 0.3;
+    text-align: right;
+}
+
+.journeyItem:nth-child(even) .journeyYear {
+    text-align: left;
+}
+
+.journeyContent {
+    background: var(--color-surface);
+    padding: 30px;
+    border-radius: 16px;
+    border: 2px solid rgba(0, 105, 148, 0.1);
+    direction: ltr;
+}
+
+.journeyContent h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin: 0 0 10px;
+}
+
+.journeyContent p {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.skills {
+    margin-bottom: 120px;
+}
+
+.skillsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.skillCategory {
+    background: var(--color-surface);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid rgba(0, 105, 148, 0.1);
+}
+
+.categoryTitle {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 20px;
+    letter-spacing: 0.05em;
+}
+
+.skillList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skillTag {
+    background: var(--color-bg);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--color-text-main);
+    font-weight: 600;
+    border: 1px solid rgba(0, 105, 148, 0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.skillTag:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+}
+
+.team {
+    text-align: center;
+    padding: 80px 40px;
+    background: var(--color-surface);
+    border-radius: 32px;
+    border: 2px solid rgba(0, 105, 148, 0.1);
+}
+
+.logoWrapper {
+    margin-bottom: 30px;
+}
+
+.teamLogo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 24px;
+}
+
+.teamName {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--color-text-main);
+    margin: 0 0 10px;
+    letter-spacing: 0.15em;
+}
+
+.tagline {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    margin: 0 0 25px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.teamDesc {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 968px) {
+    .heroGrid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .imageWrapper {
+        width: 280px;
+        height: 280px;
+    }
+
+    .journeyItem {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .journeyItem::before {
+        left: 20px;
+    }
+
+    .journeyYear {
+        text-align: left !important;
+    }
+}

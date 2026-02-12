@@ -1,0 +1,29 @@
+{
+  "name": "portfolio-ocean-cyan",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "@studio-freight/lenis": "^1.0.33",
+    "@supabase/supabase-js": "^2.95.3",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.330.0",
+    "next": "14.1.0",
+    "react": "^18",
+    "react-dom": "^18",
+    "resend": "^6.9.1",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.0.0",
+    "eslint": "^8",
+    "eslint-config-next": "14.1.0"
+  }
+}

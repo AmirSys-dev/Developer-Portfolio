@@ -1,0 +1,21 @@
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--color-cyan);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.cursor.hovered {
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-cyan-glow);
+    mix-blend-mode: normal;
+}

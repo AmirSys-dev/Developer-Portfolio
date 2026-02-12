@@ -1,0 +1,14 @@
+.container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.icon {
+    position: absolute;
+    font-size: 2rem;
+    filter: blur(1px);
+    user-select: none;
+}

@@ -1,0 +1,47 @@
+'use client';
+import styles from './Footer.module.css';
+import Link from 'next/link';
+import NewsletterForm from '@/components/NewsletterForm';
+
+export default function Footer() {
+    return (
+        <footer className={styles.footer}>
+            <NewsletterForm />
+
+            <div className={styles.top}>
+                <div className={`${styles.column} ${styles.main}`}>
+                    <h4>Amiruddin Arsyad</h4>
+                    <p>15-year-old Fullstack Developer & CTO at Cexistore</p>
+                </div>
+
+                <div className={styles.column}>
+                    <h4>Sitemap</h4>
+                    <div className={styles.linkList}>
+                        <Link href="/" className={styles.link}>Home</Link>
+                        <Link href="/about" className={styles.link}>About</Link>
+                        <Link href="/work" className={styles.link}>Work</Link>
+                        <Link href="/blog" className={styles.link}>Blog</Link>
+                        <Link href="/contact" className={styles.link}>Contact</Link>
+                    </div>
+                </div>
+
+                <div className={styles.column}>
+                    <h4>Contact</h4>
+                    <div className={styles.linkList}>
+                        <a href="https://wa.me/601171341399" target="_blank" rel="noopener noreferrer" className={styles.link}>WhatsApp</a>
+                        <a href="https://t.me/colebrs" target="_blank" rel="noopener noreferrer" className={styles.link}>Telegram</a>
+                        <a href="https://tiktok.com/@hiorblx" target="_blank" rel="noopener noreferrer" className={styles.link}>TikTok</a>
+                        <a href="mailto:cexistoreteam@gmail.com" className={styles.link}>Email</a>
+                    </div>
+                </div>
+            </div>
+
+            <div className={styles.bottom}>
+                <div className={styles.copy}>
+                    © 2026 Amiruddin Arsyad. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    );
+}
+

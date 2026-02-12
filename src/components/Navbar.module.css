@@ -1,0 +1,133 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-text-main);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+}
+
+.desktop {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.link {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-text-main);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.link:hover {
+    color: var(--color-primary);
+}
+
+.link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width 0.3s;
+}
+
+.link:hover::after {
+    width: 100%;
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.burger span {
+    width: 25px;
+    height: 2px;
+    background: var(--color-text-main);
+    transition: all 0.3s;
+}
+
+.burger span.open:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger span.open:nth-child(2) {
+    opacity: 0;
+}
+
+.burger span.open:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+.mobile {
+    display: none;
+    flex-direction: column;
+    padding: 20px 5%;
+    background: var(--color-surface);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.mobileLink {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    text-decoration: none;
+    padding: 15px 0;
+    display: block;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: color 0.3s;
+}
+
+.mobileLink:hover {
+    color: var(--color-primary);
+}
+
+@media (max-width: 968px) {
+    .desktop {
+        display: none;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .mobile {
+        display: flex;
+    }
+}

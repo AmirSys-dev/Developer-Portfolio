@@ -1,0 +1,57 @@
+.container {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-text-main);
+    margin-bottom: 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: block;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--color-accent);
+    transform: translateY(-4px);
+}
+
+.category {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(0, 224, 255, 0.15);
+    border-radius: 20px;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    margin-bottom: 12px;
+}
+
+.postTitle {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--color-text-main);
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.readTime {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}

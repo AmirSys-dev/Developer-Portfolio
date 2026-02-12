@@ -1,0 +1,41 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.default {
+    background: rgba(0, 224, 255, 0.15);
+    color: var(--color-accent);
+}
+
+.success {
+    background: rgba(0, 255, 136, 0.15);
+    color: #00ff88;
+}
+
+.warning {
+    background: rgba(255, 200, 0, 0.15);
+    color: #ffc800;
+}
+
+.pulse {
+    animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}

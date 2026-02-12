@@ -1,0 +1,29 @@
+.card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+}
+
+.gradient {
+    background: linear-gradient(135deg, rgba(0, 105, 148, 0.1), rgba(0, 224, 255, 0.05));
+}
+
+.iconWrap {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--color-text);
+}
+
+.desc {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}

@@ -1,0 +1,104 @@
+.team {
+    padding: 100px 5%;
+    background: var(--color-surface);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 15px;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+.logoContainer {
+    margin-bottom: 20px;
+}
+
+.logo {
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.tagline {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    margin: 15px 0 0;
+    font-style: italic;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--color-bg);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.4s ease;
+}
+
+.card:hover {
+    box-shadow: 0 20px 60px rgba(0, 105, 148, 0.1);
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #006994 0%, #00E0FF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    overflow: hidden;
+}
+
+.memberPhoto {
+    border-radius: 50%;
+    object-fit: cover;
+    width: 80px;
+    height: 80px;
+}
+
+.name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin: 0 0 8px;
+}
+
+.role {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}

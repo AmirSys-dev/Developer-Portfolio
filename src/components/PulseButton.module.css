@@ -1,0 +1,41 @@
+.button {
+    position: relative;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    animation: pulse 2s infinite;
+}
+
+.pulse:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 224, 255, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(0, 224, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 224, 255, 0);
+    }
+}

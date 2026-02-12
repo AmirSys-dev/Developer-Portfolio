@@ -1,0 +1,15 @@
+.container {
+    position: relative;
+}
+
+.orbit {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed rgba(0, 224, 255, 0.2);
+    border-radius: 50%;
+}
+
+.item {
+    position: absolute;
+    font-size: 1.5rem;
+}

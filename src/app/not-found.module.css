@@ -1,0 +1,120 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg,
+            var(--color-bg) 0%,
+            rgba(0, 105, 148, 0.1) 100%);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 600px;
+}
+
+.error404 {
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 20vw, 15rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg,
+            var(--color-primary),
+            rgba(0, 105, 148, 0.6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-bottom: 15px;
+}
+
+.description {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 50px;
+}
+
+.links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.link {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 15px 25px;
+    background: var(--color-surface);
+    border: 2px solid var(--color-primary);
+    border-radius: 12px;
+    color: var(--color-text-main);
+    text-decoration: none;
+    transition: all 0.3s;
+    display: block;
+}
+
+.link:hover {
+    background: var(--color-primary);
+    color: white;
+    box-shadow: 0 8px 24px rgba(0, 105, 148, 0.3);
+}
+
+/* Wave animation */
+.waves {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(0, 105, 148, 0.1),
+            transparent);
+}
+
+/* Bubble animation */
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    background: radial-gradient(circle at 30% 30%,
+            rgba(0, 105, 148, 0.3),
+            rgba(0, 105, 148, 0.1));
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .links {
+        grid-template-columns: 1fr;
+    }
+
+    .link {
+        padding: 12px 20px;
+    }
+}

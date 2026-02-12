@@ -1,0 +1,29 @@
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(0, 224, 255, 0.1);
+    border: 1px solid rgba(0, 224, 255, 0.3);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--color-text);
+}
+
+.icon {
+    font-size: 0.9rem;
+}
+
+.remove {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: 0;
+    margin-left: 4px;
+    font-size: 1rem;
+}
+
+.remove:hover {
+    color: #ff4444;
+}

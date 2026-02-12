@@ -1,0 +1,23 @@
+.wrapper {
+    position: relative;
+    padding: 3px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.gradient {
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(from 0deg,
+            var(--color-primary),
+            var(--color-accent),
+            transparent,
+            var(--color-primary));
+}
+
+.content {
+    position: relative;
+    background: var(--color-bg);
+    border-radius: 13px;
+    padding: 20px;
+}

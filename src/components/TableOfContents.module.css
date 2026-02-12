@@ -1,0 +1,52 @@
+.toc {
+    position: sticky;
+    top: 100px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}
+
+.tocTitle {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.tocList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tocItem {
+    margin-bottom: 10px;
+}
+
+.tocItem a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: block;
+    padding: 4px 0;
+    border-left: 2px solid transparent;
+    padding-left: 12px;
+    transition: all 0.2s ease;
+}
+
+.tocItem.sub a {
+    padding-left: 24px;
+    font-size: 0.85rem;
+}
+
+.tocItem a:hover {
+    color: var(--color-accent);
+}
+
+.tocItem.active a {
+    color: var(--color-accent);
+    border-left-color: var(--color-accent);
+}

@@ -1,0 +1,9 @@
+.container {
+    display: inline-flex;
+    flex-wrap: wrap;
+}
+
+.word {
+    display: inline-block;
+    transform-origin: bottom;
+}

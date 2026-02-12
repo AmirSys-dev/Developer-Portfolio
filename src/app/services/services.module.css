@@ -1,0 +1,62 @@
+.container {
+    min-height: 100vh;
+    padding: 150px 5% 100px;
+    background: var(--color-bg);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin: 0 0 80px;
+    letter-spacing: -0.03em;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    position: relative;
+    background: var(--color-surface);
+    padding: 50px 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 30px;
+}
+
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin: 0 0 15px;
+}
+
+.desc {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.number {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(0, 105, 148, 0.05);
+}

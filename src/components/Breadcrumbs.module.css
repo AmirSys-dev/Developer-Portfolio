@@ -1,0 +1,25 @@
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.separator {
+    color: var(--color-text-muted);
+}
+
+.link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.link:hover {
+    color: var(--color-accent);
+}
+
+.current {
+    color: var(--color-text);
+    font-weight: 500;
+}

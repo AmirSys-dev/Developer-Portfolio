@@ -1,0 +1,42 @@
+.card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.icon {
+    font-size: 1.3rem;
+}
+
+.title {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.trend {
+    font-size: 0.8rem;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.up {
+    color: #00ff88;
+}
+
+.down {
+    color: #ff4444;
+}

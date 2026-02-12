@@ -1,0 +1,11 @@
+.typewriter {
+    display: inline-flex;
+    align-items: center;
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--color-accent);
+    font-weight: 100;
+}
