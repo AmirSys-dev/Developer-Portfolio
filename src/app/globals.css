@@ -23,6 +23,8 @@
 }
 
 /* Dark Mode */
+/* Dark Mode - Disabled per user request for Ocean Theme consistency */
+/* 
 [data-theme="dark"] {
   --color-bg: #0B1215;
   --color-surface: #141B1F;
@@ -32,7 +34,8 @@
   --color-primary: #00A3D9;
   --color-accent: #00E0FF;
   --color-border: rgba(255, 255, 255, 0.08);
-}
+} 
+*/
 
 /* Theme transition */
 *,

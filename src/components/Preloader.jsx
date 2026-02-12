@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import styles from './Preloader.module.css';
 
 const loadingStages = [
     'INITIALIZING SYSTEM...',
@@ -43,19 +44,7 @@ export default function Preloader() {
         <AnimatePresence mode="wait">
             {loading && (
                 <motion.div
-                    style={{
-                        position: 'fixed',
-                        top: 0,
-                        left: 0,
-                        width: '100vw',
-                        height: '100vh',
-                        background: '#000',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        zIndex: 9999,
-                        overflow: 'hidden'
-                    }}
+                    className={styles.preloader}
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.8 }}
@@ -64,19 +53,19 @@ export default function Preloader() {
                     <div style={{
                         position: 'absolute',
                         inset: 0,
-                        background: 'radial-gradient(circle at 50% 50%, rgba(0, 105, 148, 0.1) 0%, transparent 50%)',
-                        opacity: 0.5
+                        background: 'radial-gradient(circle at 50% 50%, rgba(0, 105, 148, 0.05) 0%, transparent 70%)',
+                        opacity: 0.6
                     }}>
                         {[...Array(20)].map((_, i) => (
                             <motion.div
                                 key={i}
                                 style={{
                                     position: 'absolute',
-                                    width: '2px',
-                                    height: '2px',
-                                    background: '#00d4ff',
+                                    width: '3px',
+                                    height: '3px',
+                                    background: '#006994',
                                     borderRadius: '50%',
-                                    boxShadow: '0 0 10px #00d4ff'
+                                    opacity: 0.4
                                 }}
                                 initial={{
                                     left: `${Math.random() * 100}%`,
@@ -84,7 +73,7 @@ export default function Preloader() {
                                     opacity: 0
                                 }}
                                 animate={{
-                                    opacity: [0, 1, 0],
+                                    opacity: [0, 0.4, 0],
                                     scale: [0, 1.5, 0]
                                 }}
                                 transition={{
@@ -96,22 +85,16 @@ export default function Preloader() {
                         ))}
                     </div>
 
-                    <div style={{
-                        position: 'relative',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: '40px'
-                    }}>
+                    <div className={styles.content}>
                         {/* Circular Progress Ring */}
-                        <div style={{ position: 'relative', width: '280px', height: '280px' }}>
+                        <div style={{ position: 'relative', width: '280px', height: '280px', margin: '0 auto' }}>
                             {/* Outer glow ring */}
                             <motion.div
                                 style={{
                                     position: 'absolute',
                                     inset: 0,
                                     borderRadius: '50%',
-                                    background: 'radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%)',
+                                    background: 'radial-gradient(circle, rgba(0, 224, 255, 0.1) 0%, transparent 70%)',
                                 }}
                                 animate={{
                                     scale: [1, 1.1, 1],
@@ -131,7 +114,7 @@ export default function Preloader() {
                                     cx="140"
                                     cy="140"
                                     r="120"
-                                    stroke="rgba(0, 212, 255, 0.1)"
+                                    stroke="rgba(0, 105, 148, 0.1)"
                                     strokeWidth="8"
                                     fill="none"
                                 />
@@ -154,7 +137,7 @@ export default function Preloader() {
                                 />
                                 <defs>
                                     <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stopColor="#00d4ff" />
+                                        <stop offset="0%" stopColor="#00E0FF" />
                                         <stop offset="100%" stopColor="#006994" />
                                     </linearGradient>
                                 </defs>
@@ -175,18 +158,9 @@ export default function Preloader() {
                                         fontFamily: 'var(--font-display)',
                                         fontSize: '4rem',
                                         fontWeight: 900,
-                                        color: '#00d4ff',
-                                        textShadow: '0 0 30px rgba(0, 212, 255, 0.8)',
+                                        color: '#006994',
                                         letterSpacing: '0.1em'
                                     }}
-                                    animate={{
-                                        textShadow: [
-                                            '0 0 30px rgba(0, 212, 255, 0.8)',
-                                            '0 0 50px rgba(0, 212, 255, 1)',
-                                            '0 0 30px rgba(0, 212, 255, 0.8)'
-                                        ]
-                                    }}
-                                    transition={{ duration: 1.5, repeat: Infinity }}
                                 >
                                     {Math.floor(progress)}%
                                 </motion.div>
@@ -194,9 +168,10 @@ export default function Preloader() {
                                     style={{
                                         fontFamily: 'var(--font-body)',
                                         fontSize: '0.75rem',
-                                        color: 'rgba(255, 255, 255, 0.6)',
+                                        color: '#5A7B8C',
                                         letterSpacing: '0.2em',
-                                        textTransform: 'uppercase'
+                                        textTransform: 'uppercase',
+                                        fontWeight: 600
                                     }}
                                     key={stageIndex}
                                     initial={{ opacity: 0, y: 10 }}
@@ -209,13 +184,13 @@ export default function Preloader() {
                         </div>
 
                         {/* Name with Glitch Effect */}
-                        <div style={{ position: 'relative' }}>
+                        <div style={{ position: 'relative', marginTop: '40px' }}>
                             <motion.div
                                 style={{
                                     fontFamily: 'var(--font-display)',
                                     fontSize: 'clamp(2rem, 6vw, 3.5rem)',
                                     fontWeight: 900,
-                                    color: 'white',
+                                    color: '#0B1215',
                                     letterSpacing: '0.2em',
                                     textAlign: 'center',
                                     position: 'relative'
@@ -224,36 +199,18 @@ export default function Preloader() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
                             >
-                                {/* Glitch layers */}
+                                {/* Glitch layers - subtle for light theme */}
                                 <motion.span
                                     style={{
                                         position: 'absolute',
                                         left: 0,
-                                        color: '#00d4ff',
-                                        opacity: 0.7
+                                        color: '#00E0FF',
+                                        opacity: 0.7,
+                                        mixBlendMode: 'multiply'
                                     }}
                                     animate={{
                                         x: [-2, 2, -2],
                                         opacity: [0.7, 0, 0.7]
-                                    }}
-                                    transition={{
-                                        duration: 0.2,
-                                        repeat: Infinity,
-                                        repeatDelay: 2
-                                    }}
-                                >
-                                    AMIRUDDIN
-                                </motion.span>
-                                <motion.span
-                                    style={{
-                                        position: 'absolute',
-                                        right: 0,
-                                        color: '#ff00d4',
-                                        opacity: 0.7
-                                    }}
-                                    animate={{
-                                        x: [2, -2, 2],
-                                        opacity: [0, 0.7, 0]
                                     }}
                                     transition={{
                                         duration: 0.2,
@@ -269,12 +226,13 @@ export default function Preloader() {
                             <motion.div
                                 style={{
                                     fontFamily: 'var(--font-body)',
-                                    fontSize: 'clamp(0.7rem, 1.5vw, 0.9rem)',
-                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    fontSize: 'clamp(0.75rem, 1.5vw, 0.9rem)',
+                                    color: '#5A7B8C',
                                     letterSpacing: '0.4em',
                                     textAlign: 'center',
                                     marginTop: '10px',
-                                    fontWeight: 600
+                                    fontWeight: 600,
+                                    textTransform: 'uppercase'
                                 }}
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
