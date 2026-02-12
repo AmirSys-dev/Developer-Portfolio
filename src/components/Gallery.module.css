@@ -59,6 +59,25 @@
     perspective: inherit;
 }
 
+@media (max-width: 768px) {
+    .gallery {
+        padding: 60px 5%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .cardNumber {
+        font-size: 2.5rem;
+    }
+}
+
 .card {
     background: var(--color-bg);
     border-radius: 24px;

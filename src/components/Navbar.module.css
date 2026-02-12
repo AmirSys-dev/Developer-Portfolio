@@ -98,8 +98,18 @@
     display: none;
     flex-direction: column;
     padding: 20px 5%;
-    background: var(--color-surface);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
     border-top: 1px solid rgba(0, 0, 0, 0.05);
+    position: fixed;
+    top: 70px;
+    /* Adjust based on navbar height */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+    z-index: 9998;
 }
 
 .mobileLink {
