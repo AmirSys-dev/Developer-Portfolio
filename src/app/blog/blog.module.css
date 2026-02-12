@@ -45,6 +45,29 @@
     line-height: 0.95;
 }
 
+@media (max-width: 768px) {
+    .container {
+        padding-top: 60px;
+    }
+
+    .hero {
+        padding: 100px 5% 60px;
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+}
+
 .subtitle {
     font-family: var(--font-body);
     font-size: 1.1rem;

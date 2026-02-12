@@ -402,8 +402,11 @@
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
+    .title {
+        font-size: 3rem;
+    }
+
     .ropeSvg {
-        left: 20px;
         /* Move rope to left */
         transform: none;
         width: 100px;
@@ -436,6 +439,8 @@
         padding-left: 40px;
         height: auto;
         margin-bottom: 40px;
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .timelineCard {
@@ -449,5 +454,13 @@
         right: auto;
         top: 24px;
         transform: none;
+    }
+
+    .closingCard {
+        padding: 30px;
+    }
+
+    .closingCard h2 {
+        font-size: 1.8rem;
     }
 }

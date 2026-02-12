@@ -13,6 +13,32 @@
     letter-spacing: -0.03em;
 }
 
+@media (max-width: 768px) {
+    .container {
+        padding: 100px 5% 60px;
+    }
+
+    .title {
+        font-size: 3rem;
+        margin-bottom: 40px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        padding: 30px;
+    }
+
+    .number {
+        font-size: 3rem;
+        top: 20px;
+        right: 20px;
+    }
+}
+
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
