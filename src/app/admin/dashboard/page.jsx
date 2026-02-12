@@ -10,13 +10,6 @@ export default function AdminDashboard() {
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState('');
 
-    useEffect(() => {
-        const isAdmin = localStorage.getItem('isAdmin');
-        if (!isAdmin) {
-            router.push('/admin/login');
-        }
-    }, [router]);
-
     const updateBalance = async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -39,6 +32,15 @@ export default function AdminDashboard() {
         }
     };
 
+    const handleLogout = async () => {
+        try {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            router.push('/admin/login');
+        } catch (error) {
+            console.error('Logout failed', error);
+        }
+    };
+
     return (
         <div style={{
             minHeight: '100vh',
@@ -58,10 +60,7 @@ export default function AdminDashboard() {
                         color: 'var(--color-text-main)'
                     }}>Dashboard</h1>
                     <button
-                        onClick={() => {
-                            localStorage.removeItem('isAdmin');
-                            router.push('/admin/login');
-                        }}
+                        onClick={handleLogout}
                         style={{
                             padding: '10px 20px',
                             background: 'none',

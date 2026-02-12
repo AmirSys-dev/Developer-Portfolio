@@ -4,85 +4,192 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 
 export default function AdminLogin() {
-    const [password, setPassword] = useState('');
+    const [email, setEmail] = useState('');
+    const [otp, setOtp] = useState('');
+    const [step, setStep] = useState('email'); // 'email' or 'otp'
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
     const router = useRouter();
 
-    const handleLogin = (e) => {
+    const handleSendOtp = async (e) => {
         e.preventDefault();
-        // Simple hardcoded check for demonstration/MVP
-        // In production, this should check against a secure API or database
-        if (password === 'admin123') { // Placeholder password
-            localStorage.setItem('isAdmin', 'true');
+        setLoading(true);
+        setError('');
+
+        try {
+            const res = await fetch('/api/auth/send-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) throw new Error(data.error);
+
+            setStep('otp');
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleVerifyOtp = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setError('');
+
+        try {
+            const res = await fetch('/api/auth/verify-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, otp })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) throw new Error(data.error);
+
+            // Redirect to dashboard
             router.push('/admin/dashboard');
-        } else {
-            setError('Invalid access code');
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
         <div style={{
-            minHeight: '100vh',
             display: 'flex',
-            alignItems: 'center',
             justifyContent: 'center',
-            background: 'var(--color-bg)',
-            padding: '20px'
+            alignItems: 'center',
+            height: '100vh',
+            background: '#f0f4f8',
+            color: '#333'
         }}>
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 style={{
-                    background: 'var(--color-surface)',
-                    padding: '40px',
-                    borderRadius: '24px',
-                    border: '1px solid rgba(0, 105, 148, 0.1)',
+                    padding: '2rem',
+                    background: 'white',
+                    borderRadius: '12px',
+                    boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
                     width: '100%',
                     maxWidth: '400px',
                     textAlign: 'center'
                 }}
             >
-                <h1 style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1.8rem',
-                    color: 'var(--color-primary)',
-                    marginBottom: '30px'
-                }}>Admin Access</h1>
+                <h1 style={{ marginBottom: '1.5rem', color: '#006994' }}>
+                    {step === 'email' ? 'Admin Login' : 'Enter Code'}
+                </h1>
 
-                <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                    <input
-                        type="password"
-                        placeholder="Access Code"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        style={{
-                            padding: '15px',
-                            borderRadius: '12px',
-                            border: '1px solid rgba(0, 105, 148, 0.2)',
-                            fontSize: '1rem',
-                            fontFamily: 'var(--font-body)',
-                            outline: 'none',
-                            background: '#fff'
-                        }}
-                    />
-                    {error && <p style={{ color: 'red', fontSize: '0.9rem' }}>{error}</p>}
-                    <button
-                        type="submit"
-                        style={{
-                            padding: '15px',
-                            borderRadius: '12px',
-                            border: 'none',
-                            background: 'var(--color-primary)',
-                            color: 'white',
-                            fontSize: '1rem',
-                            fontWeight: 'bold',
-                            cursor: 'pointer',
-                            fontFamily: 'var(--font-body)'
-                        }}
-                    >
-                        Enter
-                    </button>
-                </form>
+                {error && (
+                    <div style={{
+                        padding: '10px',
+                        background: '#ffebee',
+                        color: '#c62828',
+                        borderRadius: '8px',
+                        marginBottom: '1rem',
+                        fontSize: '0.9rem'
+                    }}>
+                        {error}
+                    </div>
+                )}
+
+                {step === 'email' ? (
+                    <form onSubmit={handleSendOtp}>
+                        <input
+                            type="email"
+                            placeholder="Enter authorized email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            style={{
+                                width: '100%',
+                                padding: '12px',
+                                marginBottom: '1rem',
+                                borderRadius: '8px',
+                                border: '1px solid #ddd',
+                                fontSize: '1rem' // Standard font size
+                            }}
+                            required
+                        />
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            style={{
+                                width: '100%',
+                                padding: '12px',
+                                background: '#006994',
+                                color: 'white',
+                                border: 'none',
+                                borderRadius: '8px',
+                                fontSize: '1rem',
+                                cursor: loading ? 'not-allowed' : 'pointer',
+                                opacity: loading ? 0.7 : 1
+                            }}
+                        >
+                            {loading ? 'Sending...' : 'Send Access Code'}
+                        </button>
+                    </form>
+                ) : (
+                    <form onSubmit={handleVerifyOtp}>
+                        <p style={{ marginBottom: '1rem', fontSize: '0.9rem', color: '#666' }}>
+                            Code sent to {email}
+                        </p>
+                        <input
+                            type="text"
+                            placeholder="6-digit code"
+                            value={otp}
+                            onChange={(e) => setOtp(e.target.value)}
+                            style={{
+                                width: '100%',
+                                padding: '12px',
+                                marginBottom: '1rem',
+                                borderRadius: '8px',
+                                border: '1px solid #ddd',
+                                fontSize: '1rem', // Standard font size
+                                textAlign: 'center',
+                                letterSpacing: '4px'
+                            }}
+                            required
+                            maxLength={6}
+                        />
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            style={{
+                                width: '100%',
+                                padding: '12px',
+                                background: '#006994',
+                                color: 'white',
+                                border: 'none',
+                                borderRadius: '8px',
+                                fontSize: '1rem',
+                                cursor: loading ? 'not-allowed' : 'pointer',
+                                opacity: loading ? 0.7 : 1
+                            }}
+                        >
+                            {loading ? 'Verifying...' : 'Verify Code'}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setStep('email')}
+                            style={{
+                                marginTop: '1rem',
+                                background: 'transparent',
+                                border: 'none',
+                                color: '#666',
+                                textDecoration: 'underline',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            Use different email
+                        </button>
+                    </form>
+                )}
             </motion.div>
         </div>
     );
