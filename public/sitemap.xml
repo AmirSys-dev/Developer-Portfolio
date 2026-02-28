@@ -1,7 +1,8 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap-image/image"> 
-  <url> 
-    <loc>https://amircexitech.com/</loc> 
-    <lastmod>2026-02-28T15:35:13Z</lastmod> 
-  </url> 
-  <!-- More URLs can be added here --> 
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://amircexitech.com/</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
 </urlset>
