@@ -29,8 +29,8 @@ export default function DynamicIsland() {
         return () => clearInterval(interval);
     }, []);
 
-    const expandedWidth = isMobile ? Math.min(window.innerWidth - 40, 340) : 340;
-    const compactWidth = isMobile ? 160 : 180;
+    const expandedWidth = isMobile ? 300 : 340;
+    const compactWidth = isMobile ? 150 : 180;
 
     return (
         <>
@@ -39,7 +39,7 @@ export default function DynamicIsland() {
                 onClick={() => setExpanded(!expanded)}
                 animate={{
                     width: expanded ? expandedWidth : compactWidth,
-                    height: expanded ? 200 : 38,
+                    height: expanded ? 200 : 36,
                     borderRadius: expanded ? 24 : 20
                 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 35 }}

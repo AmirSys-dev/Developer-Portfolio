@@ -1,50 +1,52 @@
 .hero {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
     background: var(--color-bg);
     position: relative;
-    padding: 0 5%;
-    padding-bottom: 80px;
+    padding: 0 8%;
+    overflow: hidden;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: center;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
+.robotBg {
+    position: absolute;
+    top: 50%;
+    right: -2%;
+    transform: translateY(-50%);
+    width: 55%;
+    height: 90%;
+    z-index: 0;
+    opacity: 0.6;
+    pointer-events: none;
 }
 
 .content {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
 }
 
 .badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 16px;
+    padding: 6px 14px;
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     border-radius: 100px;
     font-family: var(--font-body);
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     font-weight: 500;
     color: var(--color-text-secondary);
-    width: fit-content;
+    margin-bottom: 24px;
 }
 
 .badgeDot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     background: #30D158;
     border-radius: 50%;
     animation: pulse 2s ease-in-out infinite;
@@ -52,164 +54,118 @@
 
 @keyframes pulse {
     0%, 100% { opacity: 0.6; transform: scale(0.95); }
-    50% { opacity: 1; transform: scale(1.1); }
+    50% { opacity: 1; transform: scale(1.15); }
 }
 
 .name {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
     font-weight: 800;
     color: var(--color-text-main);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-    margin: 0;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    margin: 0 0 20px;
 }
 
 .lastName {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 50%, var(--color-accent-2) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
-.roleWrapper {
-    margin-bottom: 8px;
-}
-
 .role {
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    color: var(--color-text-secondary);
-    margin: 0;
-    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin: 0 0 32px;
+    font-weight: 400;
     letter-spacing: 0.01em;
 }
 
 .stats {
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.statCard {
-    display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 14px 20px;
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-md);
-    transition: all 0.3s var(--ease-out-expo);
+    gap: 24px;
 }
 
-.statCard:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+.statItem {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
-[data-theme="dark"] .statCard:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
-.statIcon {
-    color: var(--color-primary);
+.statDivider {
+    width: 1px;
+    height: 32px;
+    background: var(--color-border);
 }
 
 .statNum {
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--color-text-main);
     line-height: 1;
+    letter-spacing: -0.03em;
 }
 
 .statLabel {
     font-family: var(--font-body);
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     color: var(--color-text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-}
-
-.robotWrapper {
-    width: 100%;
-    height: 500px;
-    position: relative;
+    letter-spacing: 0.1em;
+    font-weight: 500;
 }
 
 .scroll {
     position: absolute;
-    bottom: 100px;
+    bottom: 32px;
     left: 50%;
     transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-}
-
-.scroll span {
-    font-family: var(--font-body);
-    font-size: 0.7rem;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-weight: 500;
 }
 
 .scrollIcon {
     color: var(--color-text-muted);
-    animation: bounce 2s ease-in-out infinite;
+    animation: bounce 2.5s ease-in-out infinite;
+    opacity: 0.5;
 }
 
 @keyframes bounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(6px); }
+    50% { transform: translateY(5px); }
 }
 
 @media (max-width: 968px) {
-    .grid {
-        grid-template-columns: 1fr;
-        text-align: center;
+    .hero { padding: 0 6%; }
+    .robotBg {
+        width: 70%;
+        right: -15%;
+        opacity: 0.3;
     }
-
-    .badge {
-        margin: 0 auto;
-    }
-
-    .stats {
-        justify-content: center;
-    }
-
-    .robotWrapper {
-        height: 350px;
-        order: -1;
-    }
-
-    .scroll {
-        bottom: 80px;
-    }
+    .name { font-size: clamp(2.8rem, 10vw, 4.5rem); }
 }
 
-@media (max-width: 480px) {
-    .name {
-        font-size: 2.5rem;
+@media (max-width: 640px) {
+    .hero {
+        padding: 100px 6% 80px;
+        min-height: calc(100vh - 60px);
+        align-items: flex-end;
     }
-
-    .stats {
-        flex-direction: column;
-        align-items: center;
+    .robotBg {
+        top: 10%;
+        right: -20%;
+        width: 90%;
+        height: 50%;
+        transform: none;
+        opacity: 0.15;
     }
-
-    .statCard {
-        width: 100%;
-        max-width: 280px;
-    }
-
-    .robotWrapper {
-        height: 280px;
-    }
+    .name { font-size: 2.8rem; }
+    .role { font-size: 0.95rem; margin-bottom: 24px; }
+    .badge { font-size: 0.65rem; padding: 5px 12px; margin-bottom: 16px; }
+    .stats { gap: 16px; }
+    .statNum { font-size: 1.25rem; }
+    .statDivider { height: 24px; }
+    .scroll { bottom: 20px; }
 }

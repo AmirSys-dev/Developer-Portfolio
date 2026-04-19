@@ -1,100 +1,102 @@
 .socials {
-    padding: 80px 5%;
+    padding: 60px 5% 80px;
     background: var(--color-bg);
 }
 
 .title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
     color: var(--color-text-main);
-    text-align: center;
-    margin: 0 0 40px;
+    margin: 0 0 28px;
     letter-spacing: -0.03em;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
+    display: flex;
+    gap: 8px;
     max-width: 900px;
     margin: 0 auto;
 }
 
 .card {
+    flex: 1;
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
-    padding: 24px;
-    border-radius: var(--radius-lg);
+    padding: 20px;
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     text-decoration: none;
     border: 1px solid var(--glass-border);
-    transition: all 0.35s var(--ease-out-expo);
+    transition: all 0.3s ease;
 }
 
 .card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 113, 227, 0.15);
-}
-
-[data-theme="dark"] .card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-    border-color: rgba(10, 132, 255, 0.2);
+    border-color: rgba(0, 113, 227, 0.12);
+    transform: translateY(-2px);
 }
 
 .cardIcon {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    background: rgba(0, 113, 227, 0.08);
+    border-radius: 8px;
+    background: rgba(0, 113, 227, 0.06);
     color: var(--color-primary);
     flex-shrink: 0;
 }
 
-[data-theme="dark"] .cardIcon {
-    background: rgba(10, 132, 255, 0.12);
-}
+[data-theme="dark"] .cardIcon { background: rgba(10, 132, 255, 0.1); }
 
 .cardInfo {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
+    min-width: 0;
 }
 
 .platform {
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: 0.85rem;
     font-weight: 600;
     color: var(--color-text-main);
 }
 
 .handle {
     font-family: var(--font-body);
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     color: var(--color-text-muted);
-    font-weight: 500;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .arrow {
     color: var(--color-text-muted);
-    transition: all 0.3s var(--ease-out-expo);
+    transition: all 0.25s ease;
     flex-shrink: 0;
+    opacity: 0.3;
 }
 
 .card:hover .arrow {
     color: var(--color-primary);
     transform: translate(2px, -2px);
+    opacity: 1;
 }
 
 @media (max-width: 768px) {
-    .socials { padding: 60px 5%; }
-    .grid { grid-template-columns: 1fr; }
-    .title { margin-bottom: 24px; }
+    .socials { padding: 48px 5% 60px; }
+    .grid { flex-direction: column; gap: 6px; }
+    .title { margin-bottom: 20px; }
+    .card { padding: 16px; }
 }

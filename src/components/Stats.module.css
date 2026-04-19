@@ -5,56 +5,50 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    max-width: 1200px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    max-width: 900px;
     margin: 0 auto;
+    background: var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
 }
 
 .card {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    padding: 32px 24px;
-    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    padding: 32px 20px;
     text-align: center;
-    border: 1px solid var(--glass-border);
-    cursor: default;
-    transition: all 0.35s var(--ease-out-expo);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    cursor: default;
+    transition: background 0.3s ease;
 }
 
 .card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 113, 227, 0.15);
-}
-
-[data-theme="dark"] .card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-    border-color: rgba(10, 132, 255, 0.2);
+    background: var(--color-surface-solid);
 }
 
 .iconWrap {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    background: rgba(0, 113, 227, 0.08);
+    border-radius: 10px;
+    background: rgba(0, 113, 227, 0.06);
     color: var(--color-primary);
 }
 
 [data-theme="dark"] .iconWrap {
-    background: rgba(10, 132, 255, 0.12);
+    background: rgba(10, 132, 255, 0.1);
 }
 
 .value {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
     font-weight: 700;
     color: var(--color-text-main);
     line-height: 1;
@@ -63,21 +57,19 @@
 
 .label {
     font-family: var(--font-body);
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     color: var(--color-text-muted);
     font-weight: 500;
     letter-spacing: 0.02em;
 }
 
 @media (max-width: 768px) {
-    .stats { padding: 60px 5%; }
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
+    .stats { padding: 48px 5%; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
     .card { padding: 24px 16px; }
 }
 
-@media (max-width: 480px) {
-    .grid { grid-template-columns: 1fr; }
+@media (max-width: 380px) {
+    .card { padding: 20px 12px; }
+    .value { font-size: 1.4rem; }
 }

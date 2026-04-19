@@ -15,16 +15,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
-    width: 200px;
+    gap: 24px;
+    width: 120px;
 }
 
 .logoText {
     font-family: var(--font-display);
-    font-size: 4rem;
+    font-size: 2.5rem;
     font-weight: 800;
     color: var(--color-text-main);
-    letter-spacing: -0.04em;
+    letter-spacing: -0.06em;
     line-height: 1;
 }
 
@@ -33,12 +33,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
 }
 
 .progressBar {
     width: 100%;
-    height: 3px;
+    height: 2px;
     background: var(--color-border);
     border-radius: 100px;
     overflow: hidden;
@@ -46,14 +46,14 @@
 
 .progressFill {
     height: 100%;
-    background: var(--color-primary);
+    background: var(--color-text-main);
     border-radius: 100px;
 }
 
 .percentage {
     font-family: var(--font-body);
-    font-size: 0.75rem;
+    font-size: 0.6rem;
     color: var(--color-text-muted);
-    font-weight: 500;
-    letter-spacing: 0.05em;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
 }

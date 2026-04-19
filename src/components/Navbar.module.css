@@ -1,158 +1,108 @@
 .nav {
     position: fixed;
-    bottom: 20px;
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 9999;
-    width: auto;
-    max-width: 95vw;
 }
 
 .container {
     background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
     border: 1px solid var(--glass-border);
-    border-radius: 22px;
-    padding: 8px 12px;
-    box-shadow:
-        var(--glass-shadow),
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    border-radius: 20px;
+    padding: 6px 8px;
+    box-shadow: var(--glass-shadow);
 }
 
 .links {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 1px;
 }
 
 .link {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
     padding: 8px 14px;
     border-radius: 14px;
     color: var(--color-text-muted);
     text-decoration: none;
-    transition: all 0.3s var(--ease-out-expo);
+    transition: color 0.25s ease;
     position: relative;
 }
 
-.link:hover {
-    color: var(--color-primary);
-    background: rgba(0, 113, 227, 0.06);
-}
-
-.link.active {
-    color: var(--color-primary);
-}
+.link:hover { color: var(--color-primary); }
+.link.active { color: var(--color-primary); }
 
 .iconWrap {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
 }
 
 .indicator {
     position: absolute;
-    inset: -4px;
-    background: rgba(0, 113, 227, 0.1);
+    inset: -5px;
+    background: rgba(0, 113, 227, 0.08);
     border-radius: 10px;
     z-index: -1;
 }
 
 [data-theme="dark"] .indicator {
-    background: rgba(10, 132, 255, 0.15);
+    background: rgba(10, 132, 255, 0.12);
 }
 
 .label {
     font-family: var(--font-body);
-    font-size: 0.6rem;
+    font-size: 0.55rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    opacity: 0.9;
 }
 
 .themeBtn {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 8px 12px;
+    padding: 8px 10px;
     border-radius: 14px;
     border: none;
     background: none;
     color: var(--color-text-muted);
     cursor: pointer;
-    transition: all 0.3s var(--ease-out-expo);
+    transition: color 0.25s ease;
 }
 
-.themeBtn:hover {
-    color: var(--color-primary);
-    background: rgba(0, 113, 227, 0.06);
-}
-
-.themeBtn span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+.themeBtn:hover { color: var(--color-primary); }
+.themeBtn span { display: flex; align-items: center; justify-content: center; }
 
 @media (max-width: 768px) {
     .nav {
-        bottom: 12px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: calc(100% - 24px);
-        max-width: 420px;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        max-width: 380px;
     }
 
-    .container {
-        padding: 6px 8px;
-        border-radius: 18px;
-    }
+    .container { padding: 4px 4px; border-radius: 16px; }
 
     .links {
-        justify-content: space-around;
+        justify-content: space-between;
         width: 100%;
-        gap: 0;
     }
 
-    .link {
-        padding: 6px 8px;
-        border-radius: 12px;
-    }
+    .link { padding: 6px 6px; border-radius: 10px; }
+    .label { display: none; }
 
-    .label {
-        font-size: 0.5rem;
-    }
+    .iconWrap { width: 22px; height: 22px; }
+    .iconWrap svg { width: 18px; height: 18px; }
 
-    .iconWrap {
-        width: 24px;
-        height: 24px;
-    }
-
-    .iconWrap svg {
-        width: 18px;
-        height: 18px;
-    }
-
-    .themeBtn {
-        padding: 6px 8px;
-    }
-}
-
-@media (max-width: 380px) {
-    .label {
-        display: none;
-    }
-
-    .link {
-        padding: 8px 10px;
-    }
+    .themeBtn { padding: 6px 8px; }
+    .themeBtn svg { width: 18px; height: 18px; }
 }
