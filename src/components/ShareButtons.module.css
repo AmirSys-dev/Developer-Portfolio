@@ -22,7 +22,7 @@
     align-items: center;
     justify-content: center;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(232, 67, 147, 0.2);
+    border: 1px solid rgba(0, 113, 227, 0.2);
     border-radius: 50%;
     color: var(--color-text-secondary);
     font-family: var(--font-body);

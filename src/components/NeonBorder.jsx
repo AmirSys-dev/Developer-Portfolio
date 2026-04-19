@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion';
 import styles from './NeonBorder.module.css';
 
-export default function NeonBorder({ children, color = '#E84393', className = '' }) {
+export default function NeonBorder({ children, color = '#00e0ff', className = '' }) {
     return (
         <motion.div
             className={`${styles.container} ${className}`}

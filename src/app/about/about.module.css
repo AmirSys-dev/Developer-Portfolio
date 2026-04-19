@@ -170,12 +170,12 @@
 }
 
 .achievementCard:hover {
-    border-color: rgba(232, 67, 147, 0.2);
-    box-shadow: var(--sakura-glow);
+    border-color: rgba(0, 113, 227, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
 [data-theme="dark"] .achievementCard:hover {
-    box-shadow: 0 0 30px rgba(255, 110, 180, 0.15);
+    box-shadow: 0 0 30px rgba(10, 132, 255, 0.15);
 }
 
 .achievementIcon {
@@ -185,13 +185,13 @@
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    background: var(--sakura-soft);
+    background: rgba(0, 113, 227, 0.06);
     color: var(--color-primary);
     margin-bottom: 4px;
 }
 
 [data-theme="dark"] .achievementIcon {
-    background: rgba(255, 110, 180, 0.1);
+    background: rgba(10, 132, 255, 0.1);
 }
 
 .achievementNumber {
@@ -328,12 +328,12 @@
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    background: var(--sakura-soft);
+    background: rgba(0, 113, 227, 0.06);
     color: var(--color-primary);
 }
 
 [data-theme="dark"] .categoryIcon {
-    background: rgba(255, 110, 180, 0.1);
+    background: rgba(10, 132, 255, 0.1);
 }
 
 .categoryTitle {

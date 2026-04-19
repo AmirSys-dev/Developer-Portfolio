@@ -43,7 +43,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    background: var(--sakura-soft);
+    background: rgba(0, 113, 227, 0.06);
     color: var(--color-primary);
     flex-shrink: 0;
 }

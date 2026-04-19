@@ -51,7 +51,7 @@ export default function TiltCard({ children, className = '', delay = 0 }) {
                 <div
                     className={styles.glare}
                     style={{
-                        background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,183,197,0.25) 0%, transparent 60%)`,
+                        background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(0,113,227,0.12) 0%, transparent 60%)`,
                     }}
                 />
             )}

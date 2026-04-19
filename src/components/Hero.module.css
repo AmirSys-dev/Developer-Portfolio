@@ -47,7 +47,7 @@
 .badgeDot {
     width: 6px;
     height: 6px;
-    background: #E84393;
+    background: #30D158;
     border-radius: 50%;
     animation: pulse 2s ease-in-out infinite;
 }
@@ -68,7 +68,7 @@
 }
 
 .lastName {
-    background: var(--sakura-gradient);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 50%, var(--color-accent-2) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

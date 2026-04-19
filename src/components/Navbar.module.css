@@ -13,7 +13,7 @@
     border: 1px solid var(--glass-border);
     border-radius: 20px;
     padding: 6px 8px;
-    box-shadow: var(--sakura-glow);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
 .links {
@@ -54,13 +54,13 @@
 .indicator {
     position: absolute;
     inset: -5px;
-    background: rgba(232, 67, 147, 0.1);
+    background: rgba(0, 113, 227, 0.1);
     border-radius: 10px;
     z-index: -1;
 }
 
 [data-theme="dark"] .indicator {
-    background: rgba(255, 110, 180, 0.15);
+    background: rgba(10, 132, 255, 0.15);
 }
 
 .label {
@@ -93,54 +93,53 @@
 
 @media (max-width: 768px) {
     .nav {
-        bottom: 12px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: calc(100% - 24px);
-        max-width: 400px;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        padding: 0 10px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
     }
 
     .container {
-        padding: 8px 6px;
-        border-radius: 20px;
-        box-shadow: var(--sakura-glow), 0 4px 20px rgba(0,0,0,0.1);
+        padding: 6px 4px;
+        border-radius: 18px;
+        width: 100%;
+        box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
     }
 
     .links {
-        justify-content: space-around;
+        justify-content: space-evenly;
         width: 100%;
     }
 
     .link {
-        padding: 8px 8px;
+        flex: 1;
+        padding: 10px 0;
         border-radius: 12px;
+        justify-content: center;
     }
 
     .label { display: none; }
 
     .iconWrap { width: 24px; height: 24px; }
-    .iconWrap svg { width: 20px; height: 20px; }
+    .iconWrap svg { width: 22px; height: 22px; }
 
-    .themeBtn { padding: 8px 8px; }
-    .themeBtn svg { width: 20px; height: 20px; }
-
-    .link:active {
-        transform: scale(0.9);
+    .themeBtn {
+        flex: 1;
+        padding: 10px 0;
+        justify-content: center;
     }
+    .themeBtn svg { width: 22px; height: 22px; }
 
-    .themeBtn:active {
-        transform: scale(0.9);
+    .link:active, .themeBtn:active {
+        background: rgba(0, 113, 227, 0.06);
+        transform: scale(0.92);
     }
 }
 
 @media (max-width: 380px) {
-    .nav {
-        width: calc(100% - 16px);
-    }
-
-    .link {
-        padding: 6px 6px;
-    }
-
-    .themeBtn { padding: 6px 6px; }
+    .link { padding: 8px 0; }
+    .themeBtn { padding: 8px 0; }
 }

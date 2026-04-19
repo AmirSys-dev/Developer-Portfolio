@@ -14,13 +14,13 @@
 }
 
 .card:hover {
-    box-shadow: var(--sakura-glow);
-    border-color: rgba(232, 67, 147, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 113, 227, 0.2);
 }
 
 [data-theme="dark"] .card:hover {
-    box-shadow: 0 0 30px rgba(255, 110, 180, 0.15);
-    border-color: rgba(255, 110, 180, 0.2);
+    box-shadow: 0 0 30px rgba(10, 132, 255, 0.15);
+    border-color: rgba(10, 132, 255, 0.2);
 }
 
 .glare {

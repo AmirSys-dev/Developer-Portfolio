@@ -11,7 +11,7 @@
 
 .modal {
     background: var(--color-bg);
-    border: 1px solid rgba(232, 67, 147, 0.2);
+    border: 1px solid rgba(0, 113, 227, 0.2);
     border-radius: 20px;
     max-width: 500px;
     width: 100%;

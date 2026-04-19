@@ -5,7 +5,7 @@
 .orbit {
     position: absolute;
     inset: 0;
-    border: 1px dashed rgba(232, 67, 147, 0.2);
+    border: 1px dashed rgba(0, 113, 227, 0.2);
     border-radius: 50%;
 }
 
