@@ -2,7 +2,7 @@
 import styles from './MorphingBlob.module.css';
 
 export default function MorphingBlob({
-    color = 'rgba(0, 224, 255, 0.15)',
+    color = 'rgba(232, 67, 147, 0.15)',
     size = 400,
     position = { top: '20%', left: '10%' }
 }) {

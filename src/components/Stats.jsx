@@ -3,6 +3,7 @@ import styles from './Stats.module.css';
 import { motion, useInView } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import { Code2, MessageSquare, Users, Zap } from 'lucide-react';
+import TiltCard from './TiltCard';
 
 const stats = [
     { label: 'Lines of Code', value: 33000, suffix: '+', icon: Code2 },
@@ -42,21 +43,10 @@ export default function Stats() {
                 {stats.map((stat, i) => {
                     const Icon = stat.icon;
                     return (
-                        <motion.div
+                        <TiltCard
                             key={stat.label}
                             className={styles.card}
-                            initial={{ opacity: 0, y: 40 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{
-                                duration: 0.7,
-                                delay: i * 0.1,
-                                ease: [0.16, 1, 0.3, 1]
-                            }}
-                            whileHover={{
-                                y: -4,
-                                transition: { duration: 0.25 }
-                            }}
+                            delay={i * 0.1}
                         >
                             <div className={styles.iconWrap}>
                                 <Icon size={22} />
@@ -65,7 +55,7 @@ export default function Stats() {
                                 <CountUp end={stat.value} suffix={stat.suffix} />
                             </div>
                             <div className={styles.label}>{stat.label}</div>
-                        </motion.div>
+                        </TiltCard>
                     );
                 })}
             </div>

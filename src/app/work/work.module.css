@@ -72,13 +72,13 @@
 }
 
 .project:hover {
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 113, 227, 0.15);
+    box-shadow: var(--sakura-glow);
+    border-color: rgba(232, 67, 147, 0.2);
 }
 
 [data-theme="dark"] .project:hover {
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
-    border-color: rgba(10, 132, 255, 0.2);
+    box-shadow: 0 0 30px rgba(255, 110, 180, 0.15);
+    border-color: rgba(255, 110, 180, 0.2);
 }
 
 .projectHeader {

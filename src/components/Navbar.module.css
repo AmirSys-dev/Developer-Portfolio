@@ -13,7 +13,7 @@
     border: 1px solid var(--glass-border);
     border-radius: 20px;
     padding: 6px 8px;
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--sakura-glow);
 }
 
 .links {
@@ -31,11 +31,15 @@
     border-radius: 14px;
     color: var(--color-text-muted);
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.25s ease, transform 0.2s ease;
     position: relative;
 }
 
-.link:hover { color: var(--color-primary); }
+.link:hover {
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
 .link.active { color: var(--color-primary); }
 
 .iconWrap {
@@ -50,13 +54,13 @@
 .indicator {
     position: absolute;
     inset: -5px;
-    background: rgba(0, 113, 227, 0.08);
+    background: rgba(232, 67, 147, 0.1);
     border-radius: 10px;
     z-index: -1;
 }
 
 [data-theme="dark"] .indicator {
-    background: rgba(10, 132, 255, 0.12);
+    background: rgba(255, 110, 180, 0.15);
 }
 
 .label {
@@ -77,32 +81,66 @@
     background: none;
     color: var(--color-text-muted);
     cursor: pointer;
-    transition: color 0.25s ease;
+    transition: color 0.25s ease, transform 0.2s ease;
 }
 
-.themeBtn:hover { color: var(--color-primary); }
+.themeBtn:hover {
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
 .themeBtn span { display: flex; align-items: center; justify-content: center; }
 
 @media (max-width: 768px) {
     .nav {
-        bottom: 10px;
-        width: calc(100% - 20px);
-        max-width: 380px;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 400px;
     }
 
-    .container { padding: 4px 4px; border-radius: 16px; }
+    .container {
+        padding: 8px 6px;
+        border-radius: 20px;
+        box-shadow: var(--sakura-glow), 0 4px 20px rgba(0,0,0,0.1);
+    }
 
     .links {
-        justify-content: space-between;
+        justify-content: space-around;
         width: 100%;
     }
 
-    .link { padding: 6px 6px; border-radius: 10px; }
+    .link {
+        padding: 8px 8px;
+        border-radius: 12px;
+    }
+
     .label { display: none; }
 
-    .iconWrap { width: 22px; height: 22px; }
-    .iconWrap svg { width: 18px; height: 18px; }
+    .iconWrap { width: 24px; height: 24px; }
+    .iconWrap svg { width: 20px; height: 20px; }
 
-    .themeBtn { padding: 6px 8px; }
-    .themeBtn svg { width: 18px; height: 18px; }
+    .themeBtn { padding: 8px 8px; }
+    .themeBtn svg { width: 20px; height: 20px; }
+
+    .link:active {
+        transform: scale(0.9);
+    }
+
+    .themeBtn:active {
+        transform: scale(0.9);
+    }
+}
+
+@media (max-width: 380px) {
+    .nav {
+        width: calc(100% - 16px);
+    }
+
+    .link {
+        padding: 6px 6px;
+    }
+
+    .themeBtn { padding: 6px 6px; }
 }

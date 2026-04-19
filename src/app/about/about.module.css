@@ -157,25 +157,41 @@
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
-    padding: 32px 24px;
+    padding: 28px 24px;
     border-radius: var(--radius-lg);
     text-align: center;
     border: 1px solid var(--glass-border);
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
     cursor: default;
-    transition: all 0.35s var(--ease-out-expo);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .achievementCard:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 113, 227, 0.15);
+    border-color: rgba(232, 67, 147, 0.2);
+    box-shadow: var(--sakura-glow);
 }
 
 [data-theme="dark"] .achievementCard:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 30px rgba(255, 110, 180, 0.15);
+}
+
+.achievementIcon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--sakura-soft);
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+[data-theme="dark"] .achievementIcon {
+    background: rgba(255, 110, 180, 0.1);
 }
 
 .achievementNumber {
@@ -298,12 +314,34 @@
     border: 1px solid var(--glass-border);
 }
 
+.categoryHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.categoryIcon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--sakura-soft);
+    color: var(--color-primary);
+}
+
+[data-theme="dark"] .categoryIcon {
+    background: rgba(255, 110, 180, 0.1);
+}
+
 .categoryTitle {
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 700;
     color: var(--color-primary);
-    margin: 0 0 16px;
+    margin: 0;
     letter-spacing: -0.01em;
 }
 
@@ -329,7 +367,6 @@
 .skillTag:hover {
     border-color: var(--color-primary);
     color: var(--color-primary);
-    transform: translateY(-2px);
 }
 
 .team {

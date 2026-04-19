@@ -12,7 +12,7 @@ export default function GlassmorphismCard({
             className={`${styles.card} ${className}`}
             whileHover={hover ? {
                 scale: 1.02,
-                boxShadow: '0 25px 50px rgba(0, 224, 255, 0.15)'
+                boxShadow: '0 25px 50px rgba(232, 67, 147, 0.15)'
             } : {}}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         >

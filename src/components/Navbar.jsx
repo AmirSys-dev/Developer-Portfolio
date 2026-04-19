@@ -37,7 +37,12 @@ export default function Navbar() {
                                 href={link.href}
                                 className={`${styles.link} ${isActive ? styles.active : ''}`}
                             >
-                                <span className={styles.iconWrap}>
+                                <motion.span
+                                    className={styles.iconWrap}
+                                    whileHover={{ scale: 1.15, y: -2 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                                >
                                     <Icon size={20} strokeWidth={isActive ? 2.5 : 1.8} />
                                     {isActive && (
                                         <motion.span
@@ -46,14 +51,21 @@ export default function Navbar() {
                                             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                         />
                                     )}
-                                </span>
+                                </motion.span>
                                 <span className={styles.label}>{link.name}</span>
                             </Link>
                         );
                     })}
 
                     {mounted && (
-                        <button className={styles.themeBtn} onClick={toggleTheme} aria-label="Toggle theme">
+                        <motion.button
+                            className={styles.themeBtn}
+                            onClick={toggleTheme}
+                            aria-label="Toggle theme"
+                            whileHover={{ scale: 1.15, y: -2 }}
+                            whileTap={{ scale: 0.9 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                        >
                             <motion.span
                                 key={theme}
                                 initial={{ rotate: -90, opacity: 0 }}
@@ -63,7 +75,7 @@ export default function Navbar() {
                             >
                                 {theme === 'light' ? <Moon size={20} strokeWidth={1.8} /> : <Sun size={20} strokeWidth={1.8} />}
                             </motion.span>
-                        </button>
+                        </motion.button>
                     )}
                 </div>
             </div>

@@ -6,7 +6,7 @@
 
 .border {
     border: 2px solid var(--color-accent);
-    box-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
+    box-shadow: 0 0 20px rgba(232, 67, 147, 0.3);
 }
 
 .image {

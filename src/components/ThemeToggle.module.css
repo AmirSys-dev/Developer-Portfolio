@@ -8,7 +8,7 @@
     align-items: center;
     justify-content: center;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(0, 224, 255, 0.2);
+    border: 1px solid rgba(232, 67, 147, 0.2);
     border-radius: 12px;
     cursor: pointer;
     z-index: 1000;
@@ -17,7 +17,7 @@
 }
 
 .toggle:hover {
-    background: rgba(0, 224, 255, 0.1);
+    background: rgba(232, 67, 147, 0.1);
     border-color: var(--color-accent);
 }
 

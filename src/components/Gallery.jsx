@@ -2,6 +2,7 @@
 import styles from './Gallery.module.css';
 import { motion } from 'framer-motion';
 import { Bot, ShoppingCart, Server, Layers, ArrowUpRight } from 'lucide-react';
+import TiltCard from './TiltCard';
 
 const projects = [
     {
@@ -39,10 +40,10 @@ export default function Gallery() {
         <section className={styles.gallery}>
             <motion.div
                 className={styles.header}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
                 <span className={styles.label}>Selected Projects</span>
                 <h2 className={styles.title}>Portfolio</h2>
@@ -53,18 +54,10 @@ export default function Gallery() {
                 {projects.map((project, i) => {
                     const Icon = project.icon;
                     return (
-                        <motion.div
+                        <TiltCard
                             key={i}
                             className={styles.card}
-                            initial={{ opacity: 0, y: 40 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{
-                                duration: 0.6,
-                                delay: i * 0.1,
-                                ease: [0.16, 1, 0.3, 1]
-                            }}
-                            whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                            delay={i * 0.1}
                         >
                             <div className={styles.cardTop}>
                                 <div className={styles.cardIcon}>
@@ -90,7 +83,7 @@ export default function Gallery() {
                                     <span key={t} className={styles.techTag}>{t}</span>
                                 ))}
                             </div>
-                        </motion.div>
+                        </TiltCard>
                     );
                 })}
             </div>

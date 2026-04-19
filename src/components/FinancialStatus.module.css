@@ -35,7 +35,7 @@
 }
 
 .card:hover {
-    border-color: rgba(0, 113, 227, 0.12);
+    border-color: rgba(232, 67, 147, 0.12);
 }
 
 .cardHeader {
@@ -95,7 +95,7 @@
 .pulse {
     width: 5px;
     height: 5px;
-    background: #30D158;
+    background: #E84393;
     border-radius: 50%;
     animation: livePulse 2s ease-in-out infinite;
 }

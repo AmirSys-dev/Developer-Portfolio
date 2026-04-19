@@ -4,6 +4,7 @@ import CustomCursor from '@/components/CustomCursor';
 import Preloader from '@/components/Preloader';
 import DynamicIsland from '@/components/DynamicIsland';
 import Navbar from '@/components/Navbar';
+import SakuraPetals from '@/components/SakuraPetals';
 import ClientProviders from '@/components/ClientProviders';
 
 export const metadata = {
@@ -57,7 +58,7 @@ export const viewport = {
     width: 'device-width',
     initialScale: 1,
     maximumScale: 5,
-    themeColor: '#006994',
+    themeColor: '#E84393',
 };
 
 export default function RootLayout({ children }) {
@@ -65,13 +66,14 @@ export default function RootLayout({ children }) {
         <html lang="en" suppressHydrationWarning>
             <head>
                 <link rel="manifest" href="/manifest.json" />
-                <meta name="theme-color" content="#006994" />
+                <meta name="theme-color" content="#E84393" />
                 <link rel="apple-touch-icon" href="/icon-192.png" />
             </head>
             <body>
                 <ClientProviders>
                     <Preloader />
                     <CustomCursor />
+                    <SakuraPetals />
                     <DynamicIsland />
                     <Navbar />
                     <SmoothScroll>

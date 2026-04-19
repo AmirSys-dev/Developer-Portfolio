@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import styles from './about.module.css';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { Code2, MessageSquare, Users, Activity, Monitor, Server, Database, Container } from 'lucide-react';
 
 const journey = [
     { year: '2019', title: 'Started Coding', desc: 'Began learning programming at age 10, started with Python and basic web development' },
@@ -12,19 +13,26 @@ const journey = [
     { year: '2024', title: 'Kubernetes & Scale', desc: 'Implemented production Kubernetes infrastructure, managing 50+ pods' }
 ];
 
-const skills = {
-    'Frontend': ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    'Backend': ['Node.js', 'Express', 'Python', 'REST APIs', 'GraphQL'],
-    'Database': ['MongoDB', 'PostgreSQL', 'Redis', 'Prisma'],
-    'DevOps': ['Docker', 'Kubernetes', 'CI/CD', 'AWS', 'Linux']
-};
+const skillCategories = [
+    { name: 'Frontend', icon: Monitor, items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'] },
+    { name: 'Backend', icon: Server, items: ['Node.js', 'Express', 'Python', 'REST APIs', 'GraphQL'] },
+    { name: 'Database', icon: Database, items: ['MongoDB', 'PostgreSQL', 'Redis', 'Prisma'] },
+    { name: 'DevOps', icon: Container, items: ['Docker', 'Kubernetes', 'CI/CD', 'AWS', 'Linux'] }
+];
 
 const achievements = [
-    { number: '33K+', label: 'Lines of Code', desc: 'In my main Telegram Bot project' },
-    { number: '2M+', label: 'Messages', desc: 'Processed by my bots' },
-    { number: '10K+', label: 'Users', desc: 'Across all platforms' },
-    { number: '99.9%', label: 'Uptime', desc: 'Production systems reliability' }
+    { number: '33K+', label: 'Lines of Code', desc: 'In my main Telegram Bot project', icon: Code2 },
+    { number: '2M+', label: 'Messages', desc: 'Processed by my bots', icon: MessageSquare },
+    { number: '10K+', label: 'Users', desc: 'Across all platforms', icon: Users },
+    { number: '99.9%', label: 'Uptime', desc: 'Production systems reliability', icon: Activity }
 ];
+
+const fadeUp = {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+};
 
 export default function About() {
     const container = useRef(null);
@@ -33,7 +41,7 @@ export default function About() {
         offset: ['start start', 'end end']
     });
 
-    const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
+    const y = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
     return (
         <div ref={container} className={styles.container}>
@@ -42,9 +50,9 @@ export default function About() {
                     <div className={styles.heroText}>
                         <motion.div
                             className={styles.labelBox}
-                            initial={{ x: -50, opacity: 0 }}
-                            animate={{ x: 0, opacity: 1 }}
-                            transition={{ delay: 0.3 }}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.3, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                         >
                             <div className={styles.labelLine}></div>
                             <span className={styles.label}>ABOUT ME</span>
@@ -52,9 +60,9 @@ export default function About() {
 
                         <motion.h1
                             className={styles.title}
-                            initial={{ y: 50, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.5 }}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.4, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                         >
                             AMIRUDDIN
                             <br />
@@ -63,9 +71,9 @@ export default function About() {
 
                         <motion.p
                             className={styles.intro}
-                            initial={{ y: 30, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.7 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.6, duration: 0.5 }}
                         >
                             15-YEAR-OLD FULLSTACK DEVELOPER
                             <br />
@@ -77,9 +85,9 @@ export default function About() {
 
                     <motion.div
                         className={styles.heroImage}
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: 0.6, type: 'spring' }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.5, duration: 0.6 }}
                         style={{ y }}
                     >
                         <div className={styles.imageWrapper}>
@@ -95,12 +103,7 @@ export default function About() {
             </motion.div>
 
             <div className={styles.content}>
-                <motion.div
-                    className={styles.story}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                >
+                <motion.div className={styles.story} {...fadeUp}>
                     <h2 className={styles.sectionTitle}>MY STORY</h2>
                     <div className={styles.storyGrid}>
                         <div className={styles.storyBlock}>
@@ -130,54 +133,43 @@ export default function About() {
                     </div>
                 </motion.div>
 
-                <motion.div
-                    className={styles.achievements}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                >
+                <motion.div className={styles.achievements} {...fadeUp}>
                     <h2 className={styles.sectionTitle}>ACHIEVEMENTS</h2>
                     <div className={styles.achievementsGrid}>
-                        {achievements.map((achievement, i) => (
-                            <motion.div
-                                key={i}
-                                className={styles.achievementCard}
-                                initial={{ opacity: 0, y: 30, rotateX: -20 }}
-                                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.1 }}
-                                whileHover={{
-                                    y: -10,
-                                    rotateY: 5,
-                                    scale: 1.03
-                                }}
-                                style={{ transformStyle: 'preserve-3d' }}
-                            >
-                                <span className={styles.achievementNumber}>{achievement.number}</span>
-                                <span className={styles.achievementLabel}>{achievement.label}</span>
-                                <span className={styles.achievementDesc}>{achievement.desc}</span>
-                            </motion.div>
-                        ))}
+                        {achievements.map((achievement, i) => {
+                            const Icon = achievement.icon;
+                            return (
+                                <motion.div
+                                    key={i}
+                                    className={styles.achievementCard}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                                >
+                                    <div className={styles.achievementIcon}>
+                                        <Icon size={20} />
+                                    </div>
+                                    <span className={styles.achievementNumber}>{achievement.number}</span>
+                                    <span className={styles.achievementLabel}>{achievement.label}</span>
+                                    <span className={styles.achievementDesc}>{achievement.desc}</span>
+                                </motion.div>
+                            );
+                        })}
                     </div>
                 </motion.div>
 
-                <motion.div
-                    className={styles.journey}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                >
+                <motion.div className={styles.journey} {...fadeUp}>
                     <h2 className={styles.sectionTitle}>MY JOURNEY</h2>
                     <div className={styles.timeline}>
                         {journey.map((item, i) => (
                             <motion.div
                                 key={i}
                                 className={styles.journeyItem}
-                                initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
-                                whileInView={{ opacity: 1, x: 0 }}
+                                initial={{ opacity: 0, y: 15 }}
+                                whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ delay: i * 0.05 }}
-                                whileHover={{ scale: 1.02, x: i % 2 === 0 ? 10 : -10 }}
+                                transition={{ delay: i * 0.06, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                             >
                                 <div className={styles.journeyYear}>{item.year}</div>
                                 <div className={styles.journeyContent}>
@@ -189,49 +181,42 @@ export default function About() {
                     </div>
                 </motion.div>
 
-                <motion.div
-                    className={styles.skills}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                >
+                <motion.div className={styles.skills} {...fadeUp}>
                     <h2 className={styles.sectionTitle}>TECH STACK</h2>
                     <div className={styles.skillsGrid}>
-                        {Object.entries(skills).map(([category, items], i) => (
-                            <motion.div
-                                key={category}
-                                className={styles.skillCategory}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.1 }}
-                            >
-                                <h3 className={styles.categoryTitle}>{category}</h3>
-                                <div className={styles.skillList}>
-                                    {items.map((skill, j) => (
-                                        <motion.span
-                                            key={skill}
-                                            className={styles.skillTag}
-                                            initial={{ opacity: 0, scale: 0.8 }}
-                                            whileInView={{ opacity: 1, scale: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ delay: i * 0.1 + j * 0.05 }}
-                                            whileHover={{ scale: 1.05, y: -3 }}
-                                        >
-                                            {skill}
-                                        </motion.span>
-                                    ))}
-                                </div>
-                            </motion.div>
-                        ))}
+                        {skillCategories.map((category, i) => {
+                            const Icon = category.icon;
+                            return (
+                                <motion.div
+                                    key={category.name}
+                                    className={styles.skillCategory}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                                >
+                                    <div className={styles.categoryHeader}>
+                                        <div className={styles.categoryIcon}>
+                                            <Icon size={18} />
+                                        </div>
+                                        <h3 className={styles.categoryTitle}>{category.name}</h3>
+                                    </div>
+                                    <div className={styles.skillList}>
+                                        {category.items.map((skill) => (
+                                            <span key={skill} className={styles.skillTag}>
+                                                {skill}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
                     </div>
                 </motion.div>
 
                 <motion.div
                     className={styles.team}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    {...fadeUp}
                 >
                     <div className={styles.logoWrapper}>
                         <img
