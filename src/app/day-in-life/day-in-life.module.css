@@ -1,53 +1,14 @@
 .page {
     min-height: 100vh;
     background: var(--color-bg);
-    padding-bottom: 100px;
-    padding-top: 80px;
+    padding-bottom: 120px;
+    padding-top: 40px;
     position: relative;
     overflow-x: hidden;
-    /* Prevent horizontal scroll from particles */
 }
 
-/* Background Particles */
-.particles {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: 0;
-    pointer-events: none;
-}
+.particles { display: none; }
 
-.particle {
-    position: absolute;
-    background: rgba(var(--color-primary-rgb), 0.3);
-    border-radius: 50%;
-    animation: floatParticle linear infinite;
-}
-
-@keyframes floatParticle {
-    0% {
-        transform: translateY(0) translateX(0);
-        opacity: 0;
-    }
-
-    20% {
-        opacity: 0.5;
-    }
-
-    80% {
-        opacity: 0.5;
-    }
-
-    100% {
-        transform: translateY(-100vh) translateX(50px);
-        opacity: 0;
-    }
-}
-
-/* Hero Section */
 .hero {
     min-height: 80vh;
     display: flex;
@@ -61,90 +22,76 @@
 
 .label {
     font-family: var(--font-body);
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     color: var(--color-primary);
-    letter-spacing: 0.3em;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: 16px;
     text-transform: uppercase;
     display: inline-block;
 }
 
 .title {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 9vw, 7rem);
-    font-weight: 900;
-    line-height: 0.9;
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
     color: var(--color-text-main);
-    margin-bottom: 2rem;
-    text-shadow: 0 0 30px rgba(var(--color-primary-rgb), 0.2);
+    margin-bottom: 20px;
+    letter-spacing: -0.04em;
 }
 
 .accent {
-    background: linear-gradient(135deg, var(--color-primary) 0%, #fff 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 15px rgba(var(--color-primary-rgb), 0.4));
 }
 
 .subtitle {
     font-family: var(--font-body);
-    font-size: 1.25rem;
+    font-size: 1rem;
     color: var(--color-text-muted);
-    max-width: 650px;
-    margin: 0 auto 3rem;
+    max-width: 550px;
+    margin: 0 auto 32px;
     line-height: 1.6;
 }
 
-/* Live Time Badge */
 .liveTime {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 24px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 10px;
+    padding: 10px 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
     border-radius: 100px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .pulse {
     width: 8px;
     height: 8px;
-    background: #ff4d4d;
+    background: #FF453A;
     border-radius: 50%;
     animation: pulse-red 2s infinite;
 }
 
 @keyframes pulse-red {
-    0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7);
-    }
-
-    70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 10px rgba(255, 77, 77, 0);
-    }
-
-    100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(255, 77, 77, 0);
-    }
+    0%, 100% { transform: scale(0.95); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
 }
 
 .time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--color-text-main);
+    font-variant-numeric: tabular-nums;
 }
 
-/* Stats Section */
 .section {
-    padding: 100px 5%;
+    padding: 80px 5%;
     max-width: 1200px;
     margin: 0 auto;
     position: relative;
@@ -153,69 +100,64 @@
 
 .sectionTitle {
     font-family: var(--font-display);
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 800;
     color: var(--color-text-main);
-    margin-bottom: 60px;
+    margin-bottom: 40px;
     text-align: center;
+    letter-spacing: -0.03em;
 }
 
 .statsGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
 }
 
 .statCard {
-    background: rgba(255, 255, 255, 0.03);
-    padding: 35px;
-    border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
     text-align: center;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+    transition: all 0.35s var(--ease-out-expo);
 }
 
-.icon {
-    font-size: 3rem;
-    display: block;
-    margin-bottom: 1.5rem;
+.statCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
 }
+
+.icon { font-size: 2.2rem; display: block; margin-bottom: 16px; }
 
 .value {
     font-family: var(--font-display);
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     font-weight: 700;
-    background: linear-gradient(to bottom, #fff, #aaa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--color-text-main);
     display: block;
     line-height: 1;
-    margin-bottom: 0.5rem;
+    margin-bottom: 4px;
+    letter-spacing: -0.03em;
 }
 
 .bar {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 3px;
-    margin-top: 1.5rem;
+    height: 4px;
+    background: var(--color-border);
+    border-radius: 4px;
+    margin-top: 16px;
     overflow: hidden;
 }
 
 .fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--color-primary), #fff);
-    border-radius: 3px;
-    box-shadow: 0 0 10px var(--color-primary);
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    border-radius: 4px;
 }
 
-/* Rope Timeline Section */
-.timelineSection {
-    position: relative;
-    padding: 100px 0;
-    overflow: hidden;
-}
+.timelineSection { position: relative; padding: 80px 0; }
 
 .ropeContainer {
     position: relative;
@@ -230,128 +172,99 @@
     left: 50%;
     transform: translateX(-50%);
     width: 600px;
-    /* Aligns with JS calculations */
     height: 100%;
     z-index: 0;
     pointer-events: none;
     overflow: visible;
 }
 
-.timelineItems {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-}
+.timelineItems { position: relative; z-index: 1; width: 100%; }
 
 .timelineItem {
     display: flex;
     justify-content: center;
-    /* Centered relative to container, offset via margin/padding */
     align-items: center;
     position: relative;
     height: 200px;
-    /* Matches JS itemHeight calculation */
     width: 100%;
 }
 
-.left {
-    justify-content: flex-start;
-    padding-left: 10%;
-}
-
-/* Item 0, 2, 4... */
-.right {
-    justify-content: flex-end;
-    padding-right: 10%;
-}
-
-/* Item 1, 3, 5... */
+.left { justify-content: flex-start; padding-left: 10%; }
+.right { justify-content: flex-end; padding-right: 10%; }
 
 .timelineCard {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 25px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    width: 350px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    width: 320px;
     max-width: 90vw;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transition: all 0.35s var(--ease-out-expo);
+}
+
+.timelineCard:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
 }
 
 .cardHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 12px;
 }
 
 .timeTag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-body);
     color: var(--color-primary);
-    background: rgba(var(--color-primary-rgb), 0.1);
-    padding: 4px 12px;
+    background: rgba(0, 113, 227, 0.08);
+    padding: 4px 10px;
     border-radius: 100px;
-    border: 1px solid rgba(var(--color-primary-rgb), 0.2);
     font-weight: 600;
+    font-size: 0.75rem;
 }
 
-.cardIcon {
-    font-size: 1.5rem;
-}
+[data-theme="dark"] .timeTag { background: rgba(10, 132, 255, 0.12); }
 
+.cardIcon { font-size: 1.3rem; }
 .cardTitle {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--color-text-main);
-    margin-bottom: 0.5rem;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
 }
 
 .cardDesc {
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 0.85rem;
     color: var(--color-text-muted);
+    line-height: 1.5;
 }
 
-/* Connector Dot styling */
 .connector {
     position: absolute;
-    width: 20px;
-    height: 20px;
-    /* Position needs to match where the rope hits. 
-       In JS: Left items are at (center - offset), Right items at (center + offset)
-       We need to position these dots roughly there visually. */
+    width: 16px;
+    height: 16px;
     top: 50%;
     transform: translateY(-50%);
 }
 
-.left .connector {
-    right: 32%;
-    /* Approximation */
-}
-
-.right .connector {
-    left: 32%;
-    /* Approximation for symmetry */
-}
-
-/* For cleaner positioning, we rely on the SVG path passing through specific X coordinates. 
-   The React loop places items using flex-start/end. 
-   We might need media queries for mobile where rope usually becomes straight. 
-*/
+.left .connector { right: 32%; }
+.right .connector { left: 32%; }
 
 .connectorDot {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     background: var(--color-bg);
-    border: 4px solid var(--color-primary);
+    border: 3px solid var(--color-primary);
     border-radius: 50%;
-    box-shadow: 0 0 15px var(--color-primary);
 }
 
-/* Closing Section */
 .closing {
-    padding: 100px 5%;
+    padding: 80px 5%;
     display: flex;
     justify-content: center;
     position: relative;
@@ -359,138 +272,72 @@
 }
 
 .closingCard {
-    max-width: 800px;
-    background: linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.15) 0%, rgba(var(--color-primary-rgb), 0.05) 100%);
-    padding: 60px;
-    border-radius: 32px;
+    max-width: 700px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 48px;
+    border-radius: var(--radius-xl);
     text-align: center;
-    border: 1px solid rgba(var(--color-primary-rgb), 0.3);
-    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
 }
 
 .closingCard h2 {
     font-family: var(--font-display);
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 800;
     color: var(--color-text-main);
-    margin-bottom: 1.5rem;
-    text-transform: uppercase;
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
 }
 
 .signature {
-    margin-top: 4rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 2rem;
+    margin-top: 32px;
+    border-top: 1px solid var(--color-border);
+    padding-top: 20px;
 }
 
 .name {
     font-family: var(--font-display);
-    font-size: 1.6rem;
+    font-size: 1.3rem;
     font-weight: 700;
     font-style: italic;
+    color: var(--color-text-main);
 }
 
 .role {
     font-family: var(--font-body);
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     color: var(--color-text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.12em;
     display: block;
-    margin-top: 5px;
+    margin-top: 4px;
 }
 
-/* Mobile Responsiveness */
 @media (max-width: 768px) {
-    .title {
-        font-size: 3rem;
-    }
-
-    .ropeSvg {
-        /* Move rope to left */
-        transform: none;
-        width: 100px;
-        /* Narrower rope area */
-        /* You might want to simplify the path generator for mobile in JS, 
-           or just hide the rope on mobile and use a simple line. 
-           For now, let's just make items stack. */
-        display: none;
-        /* Hide complex rope on small screens for simplicity */
-    }
-
-    .timelineSection {
-        padding-left: 20px;
-    }
-
+    .title { font-size: 2.5rem; }
+    .ropeSvg { display: none; }
+    .timelineSection { padding-left: 20px; }
     .timelineSection::before {
-        /* Simple straight line for mobile */
         content: '';
         position: absolute;
         left: 29px;
         top: 0;
         bottom: 0;
         width: 2px;
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--color-border);
     }
-
     .timelineItem {
         justify-content: flex-start;
         padding: 0;
         padding-left: 40px;
         height: auto;
-        margin-bottom: 40px;
-        flex-direction: column;
-        align-items: flex-start;
+        margin-bottom: 30px;
     }
-
-    .timelineCard {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .left .connector,
-    .right .connector {
-        left: 20px;
-        right: auto;
-        top: 24px;
-        transform: none;
-    }
-
-    .closingCard {
-        padding: 30px;
-    }
-
-    .closingCard h2 {
-        font-size: 1.8rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .title {
-        font-size: 2.5rem;
-    }
-
-    .subtitle {
-        font-size: 1rem;
-    }
-
-    .timelineCard {
-        padding: 20px;
-    }
-
-    .timelineCard h3 {
-        font-size: 1.1rem;
-    }
-
-    .timelineCard p {
-        font-size: 0.9rem;
-    }
-
-    .closingCard {
-        padding: 20px;
-    }
-
-    .closingCard h2 {
-        font-size: 1.5rem;
-    }
+    .timelineCard { width: 100%; max-width: 100%; }
+    .left .connector, .right .connector { left: 20px; right: auto; top: 24px; transform: none; }
+    .closingCard { padding: 28px; }
+    .closingCard h2 { font-size: 1.5rem; }
+    .statsGrid { grid-template-columns: 1fr; }
 }

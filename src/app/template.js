@@ -9,16 +9,17 @@ export default function Template({ children }) {
                 initial={{ scaleY: 0 }}
                 animate={{ scaleY: 0 }}
                 exit={{ scaleY: 1 }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 style={{
                     position: 'fixed',
                     top: 0,
                     left: 0,
                     width: '100vw',
                     height: '100vh',
-                    background: '#021a24', /* Deep Navy Curtain */
+                    background: 'var(--color-text-main)',
                     transformOrigin: 'top',
                     zIndex: 9999,
+                    borderRadius: '0 0 24px 24px',
                 }}
             />
             <motion.div
@@ -26,19 +27,26 @@ export default function Template({ children }) {
                 initial={{ scaleY: 1 }}
                 animate={{ scaleY: 0 }}
                 exit={{ scaleY: 0 }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 style={{
                     position: 'fixed',
                     top: 0,
                     left: 0,
                     width: '100vw',
                     height: '100vh',
-                    background: '#021a24', /* Deep Navy Curtain */
+                    background: 'var(--color-text-main)',
                     transformOrigin: 'bottom',
                     zIndex: 9999,
+                    borderRadius: '24px 24px 0 0',
                 }}
             />
-            {children}
+            <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+                {children}
+            </motion.div>
         </>
     );
 }

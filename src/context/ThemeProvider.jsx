@@ -30,7 +30,6 @@ export function ThemeProvider({ children }) {
         setTheme(prev => prev === 'light' ? 'dark' : 'light');
     };
 
-    // Always render children - theme toggle handles its own visibility
     return (
         <ThemeContext.Provider value={{ theme, toggleTheme, mounted }}>
             {children}
@@ -41,9 +40,7 @@ export function ThemeProvider({ children }) {
 export function useTheme() {
     const context = useContext(ThemeContext);
     if (!context) {
-        // Return default values for SSR
         return { theme: 'light', toggleTheme: () => { }, mounted: false };
     }
     return context;
 }
-

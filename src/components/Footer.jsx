@@ -1,13 +1,11 @@
 'use client';
 import styles from './Footer.module.css';
 import Link from 'next/link';
-import NewsletterForm from '@/components/NewsletterForm';
+import { MessageCircle, Send, Music2, Mail, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
     return (
         <footer className={styles.footer}>
-            <NewsletterForm />
-
             <div className={styles.top}>
                 <div className={`${styles.column} ${styles.main}`}>
                     <h4>Amiruddin Arsyad</h4>
@@ -28,20 +26,27 @@ export default function Footer() {
                 <div className={styles.column}>
                     <h4>Contact</h4>
                     <div className={styles.linkList}>
-                        <a href="https://wa.me/601171341399" target="_blank" rel="noopener noreferrer" className={styles.link}>WhatsApp</a>
-                        <a href="https://t.me/colebrs" target="_blank" rel="noopener noreferrer" className={styles.link}>Telegram</a>
-                        <a href="https://tiktok.com/@hiorblx" target="_blank" rel="noopener noreferrer" className={styles.link}>TikTok</a>
-                        <a href="mailto:cexistoreteam@gmail.com" className={styles.link}>Email</a>
+                        <a href="https://wa.me/601171341399" target="_blank" rel="noopener noreferrer" className={styles.link}>
+                            <MessageCircle size={14} /> WhatsApp
+                        </a>
+                        <a href="https://t.me/colebrs" target="_blank" rel="noopener noreferrer" className={styles.link}>
+                            <Send size={14} /> Telegram
+                        </a>
+                        <a href="https://tiktok.com/@hiorblx" target="_blank" rel="noopener noreferrer" className={styles.link}>
+                            <Music2 size={14} /> TikTok
+                        </a>
+                        <a href="mailto:cexistoreteam@gmail.com" className={styles.link}>
+                            <Mail size={14} /> Email
+                        </a>
                     </div>
                 </div>
             </div>
 
             <div className={styles.bottom}>
                 <div className={styles.copy}>
-                    © 2026 Amiruddin Arsyad. All rights reserved.
+                    &copy; 2026 Amiruddin Arsyad. All rights reserved.
                 </div>
             </div>
         </footer>
     );
 }
-

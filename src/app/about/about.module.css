@@ -1,238 +1,209 @@
 .container {
     min-height: 100vh;
     background: var(--color-bg);
-    padding-top: 80px;
+    padding-top: 40px;
 }
 
 .hero {
-    min-height: 90vh;
+    min-height: 80vh;
     display: flex;
     align-items: center;
-    padding: 150px 5% 100px;
-    background: var(--color-surface);
+    padding: 100px 5% 80px;
 }
 
 .heroGrid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
-    gap: 80px;
-    max-width: 1400px;
+    gap: 60px;
+    max-width: 1200px;
     margin: 0 auto;
     align-items: center;
-}
-
-@media (max-width: 768px) {
-    .hero {
-        padding: 100px 5% 60px;
-    }
-
-    .heroGrid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        text-align: center;
-    }
-
-    .labelBox {
-        justify-content: center;
-    }
-
-    .title {
-        font-size: 3rem;
-    }
-
-    .imageWrapper {
-        width: 100%;
-        max-width: 300px;
-        margin: 0 auto;
-    }
 }
 
 .heroText {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 20px;
 }
 
 .labelBox {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .labelLine {
-    width: 50px;
+    width: 40px;
     height: 2px;
     background: var(--color-primary);
+    border-radius: 2px;
 }
 
 .label {
     font-family: var(--font-body);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--color-primary);
     text-transform: uppercase;
-    letter-spacing: 0.3em;
-    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-weight: 600;
 }
 
 .title {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 10vw, 7rem);
-    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800;
     color: var(--color-text-main);
     margin: 0;
-    letter-spacing: 0.08em;
-    line-height: 0.95;
+    letter-spacing: -0.04em;
+    line-height: 1;
 }
 
 .intro {
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--color-text-muted);
     margin: 0;
-    letter-spacing: 0.15em;
     line-height: 1.8;
-    font-weight: 600;
+    font-weight: 500;
 }
 
-.heroImage {
-    display: flex;
-    justify-content: center;
-}
+.heroImage { display: flex; justify-content: center; }
 
 .imageWrapper {
     position: relative;
-    width: 350px;
-    height: 350px;
+    width: 320px;
+    height: 320px;
 }
 
 .photo {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 24px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
 }
 
 .imageOutline {
     position: absolute;
-    top: -20px;
-    right: -20px;
+    top: -16px;
+    right: -16px;
     width: 100%;
     height: 100%;
-    border: 3px solid var(--color-primary);
-    border-radius: 24px;
-    opacity: 0.3;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-xl);
+    opacity: 0.2;
     z-index: -1;
 }
 
 .content {
-    padding: 80px 5%;
+    padding: 60px 5%;
     max-width: 1200px;
     margin: 0 auto;
 }
 
 .sectionTitle {
     font-family: var(--font-display);
-    font-size: 2.5rem;
-    font-weight: 900;
+    font-size: 2rem;
+    font-weight: 800;
     color: var(--color-text-main);
-    margin: 0 0 50px;
-    letter-spacing: 0.1em;
+    margin: 0 0 40px;
+    letter-spacing: -0.03em;
     text-align: center;
 }
 
-.story {
-    margin-bottom: 120px;
-}
+.story { margin-bottom: 80px; }
 
 .storyGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
 }
 
 .storyBlock {
-    background: var(--color-surface);
-    padding: 40px;
-    border-radius: 20px;
-    border: 2px solid rgba(0, 105, 148, 0.1);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
 }
 
 .storyBlock h3 {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--color-primary);
-    margin: 0 0 15px;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
 }
 
 .storyBlock p {
     font-family: var(--font-body);
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     color: var(--color-text-muted);
-    line-height: 1.8;
+    line-height: 1.7;
     margin: 0;
 }
 
-.achievements {
-    margin-bottom: 120px;
-}
+.achievements { margin-bottom: 80px; }
 
 .achievementsGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px;
-    perspective: 1500px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
 }
 
 .achievementCard {
-    background: var(--color-surface);
-    padding: 50px 30px;
-    border-radius: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
     text-align: center;
-    border: 2px solid rgba(0, 105, 148, 0.1);
+    border: 1px solid var(--glass-border);
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transform-style: preserve-3d;
+    gap: 8px;
+    cursor: default;
+    transition: all 0.35s var(--ease-out-expo);
 }
 
 .achievementCard:hover {
-    border-color: var(--color-primary);
-    box-shadow: 0 25px 80px rgba(0, 105, 148, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 113, 227, 0.15);
+}
+
+[data-theme="dark"] .achievementCard:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
 .achievementNumber {
     font-family: var(--font-display);
-    font-size: 3rem;
-    font-weight: 900;
+    font-size: 2.2rem;
+    font-weight: 800;
     color: var(--color-primary);
+    letter-spacing: -0.03em;
 }
 
 .achievementLabel {
     font-family: var(--font-display);
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--color-text-main);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 .achievementDesc {
     font-family: var(--font-body);
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: var(--color-text-muted);
 }
 
-.journey {
-    margin-bottom: 120px;
-}
+.journey { margin-bottom: 80px; }
 
 .timeline {
     position: relative;
-    max-width: 900px;
+    max-width: 800px;
     margin: 0 auto;
 }
 
@@ -241,16 +212,17 @@
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    width: 3px;
+    width: 2px;
     height: 100%;
-    background: linear-gradient(to bottom, var(--color-primary), rgba(0, 105, 148, 0.1));
+    background: linear-gradient(to bottom, var(--color-primary), var(--color-border));
+    border-radius: 2px;
 }
 
 .journeyItem {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
-    margin-bottom: 80px;
+    margin-bottom: 60px;
     position: relative;
 }
 
@@ -259,281 +231,177 @@
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    width: 20px;
-    height: 20px;
+    width: 12px;
+    height: 12px;
     background: var(--color-primary);
     border-radius: 50%;
-    border: 5px solid var(--color-bg);
+    border: 3px solid var(--color-bg);
     z-index: 2;
 }
 
-.journeyItem:nth-child(odd) {
-    direction: ltr;
-}
-
-.journeyItem:nth-child(even) {
-    direction: rtl;
-}
+.journeyItem:nth-child(odd) { direction: ltr; }
+.journeyItem:nth-child(even) { direction: rtl; }
 
 .journeyYear {
     font-family: var(--font-display);
-    font-size: 3rem;
-    font-weight: 900;
+    font-size: 2rem;
+    font-weight: 800;
     color: var(--color-primary);
-    opacity: 0.3;
+    opacity: 0.25;
     text-align: right;
+    letter-spacing: -0.03em;
 }
 
-.journeyItem:nth-child(even) .journeyYear {
-    text-align: left;
-}
+.journeyItem:nth-child(even) .journeyYear { text-align: left; }
 
 .journeyContent {
-    background: var(--color-surface);
-    padding: 30px;
-    border-radius: 16px;
-    border: 2px solid rgba(0, 105, 148, 0.1);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
     direction: ltr;
 }
 
 .journeyContent h3 {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--color-text-main);
-    margin: 0 0 10px;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
 }
 
 .journeyContent p {
     font-family: var(--font-body);
-    font-size: 1.05rem;
+    font-size: 0.85rem;
     color: var(--color-text-muted);
-    line-height: 1.7;
+    line-height: 1.6;
     margin: 0;
 }
 
-.skills {
-    margin-bottom: 120px;
-}
+.skills { margin-bottom: 80px; }
 
 .skillsGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
 }
 
 .skillCategory {
-    background: var(--color-surface);
-    padding: 40px;
-    border-radius: 20px;
-    border: 2px solid rgba(0, 105, 148, 0.1);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
 }
 
 .categoryTitle {
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--color-primary);
-    margin: 0 0 20px;
-    letter-spacing: 0.05em;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
 }
 
 .skillList {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 }
 
 .skillTag {
-    background: var(--color-bg);
-    padding: 10px 18px;
+    background: var(--color-surface-solid);
+    padding: 8px 14px;
     border-radius: 8px;
     font-family: var(--font-body);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: var(--color-text-main);
-    font-weight: 600;
-    border: 1px solid rgba(0, 105, 148, 0.1);
-    cursor: pointer;
-    transition: all 0.3s;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    cursor: default;
+    transition: all 0.3s var(--ease-out-expo);
 }
 
 .skillTag:hover {
     border-color: var(--color-primary);
-    background: var(--color-primary);
-    color: white;
+    color: var(--color-primary);
+    transform: translateY(-2px);
 }
 
 .team {
     text-align: center;
-    padding: 80px 40px;
-    background: var(--color-surface);
-    border-radius: 32px;
-    border: 2px solid rgba(0, 105, 148, 0.1);
+    padding: 60px 36px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--glass-border);
 }
 
-.logoWrapper {
-    margin-bottom: 30px;
-}
+.logoWrapper { margin-bottom: 24px; }
 
 .teamLogo {
-    width: 180px;
-    height: 180px;
+    width: 140px;
+    height: 140px;
     object-fit: contain;
-    border-radius: 24px;
+    border-radius: var(--radius-lg);
 }
 
 .teamName {
     font-family: var(--font-display);
-    font-size: 3rem;
-    font-weight: 900;
+    font-size: 2rem;
+    font-weight: 800;
     color: var(--color-text-main);
-    margin: 0 0 10px;
-    letter-spacing: 0.15em;
+    margin: 0 0 8px;
+    letter-spacing: -0.03em;
 }
 
 .tagline {
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 0.8rem;
     color: var(--color-text-muted);
-    margin: 0 0 25px;
-    letter-spacing: 0.2em;
+    margin: 0 0 20px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    font-weight: 500;
 }
 
 .teamDesc {
     font-family: var(--font-body);
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     color: var(--color-text-muted);
-    line-height: 1.8;
-    max-width: 600px;
+    line-height: 1.7;
+    max-width: 500px;
     margin: 0 auto;
 }
 
 @media (max-width: 968px) {
-    .heroGrid {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-
-    .imageWrapper {
-        width: 280px;
-        height: 280px;
-    }
-
-    .journeyItem {
-        grid-template-columns: 1fr;
-        padding-left: 30px;
-    }
-
-    .timeline::before {
-        left: 0;
-    }
-
-    .journeyItem::before {
-        left: -10px;
-        transform: none;
-    }
-
+    .heroGrid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .labelBox { justify-content: center; }
+    .imageWrapper { width: 260px; height: 260px; margin: 0 auto; }
+    .journeyItem { grid-template-columns: 1fr; padding-left: 30px; }
+    .timeline::before { left: 0; }
+    .journeyItem::before { left: -6px; transform: none; }
     .journeyItem:nth-child(even),
-    .journeyItem:nth-child(odd) {
-        direction: ltr;
-        text-align: left;
-    }
-
-    .journeyYear {
-        text-align: left !important;
-        font-size: 2rem;
-        margin-bottom: 10px;
-    }
-
-    .storyGrid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .achievementsGrid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-    .skillsGrid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .content {
-        padding: 40px 5%;
-    }
-
-    .sectionTitle {
-        font-size: 1.8rem;
-        margin-bottom: 30px;
-    }
-
-    .story,
-    .achievements,
-    .journey,
-    .skills {
-        margin-bottom: 60px;
-    }
-
-    .storyBlock {
-        padding: 25px;
-    }
-
-    .achievementCard {
-        padding: 25px 15px;
-    }
-
-    .skillCategory {
-        padding: 25px;
-    }
-
-    .team {
-        padding: 40px 20px;
-    }
-
-    .teamName {
-        font-size: 2rem;
-    }
-
-    .teamLogo {
-        width: 120px;
-        height: 120px;
-    }
+    .journeyItem:nth-child(odd) { direction: ltr; text-align: left; }
+    .journeyYear { text-align: left !important; font-size: 1.5rem; margin-bottom: 8px; }
+    .storyGrid, .skillsGrid { grid-template-columns: 1fr; }
+    .content { padding: 40px 5%; }
+    .sectionTitle { font-size: 1.6rem; margin-bottom: 24px; }
+    .story, .achievements, .journey, .skills { margin-bottom: 50px; }
 }
 
 @media (max-width: 480px) {
-    .hero {
-        padding: 80px 5% 40px;
-    }
-
-    .title {
-        font-size: 2.5rem;
-    }
-
-    .imageWrapper {
-        width: 220px;
-        height: 220px;
-    }
-
-    .achievementsGrid {
-        grid-template-columns: 1fr;
-    }
-
-    .achievementNumber {
-        font-size: 2rem;
-    }
-
-    .content {
-        padding: 30px 4%;
-    }
-
-    .journeyContent {
-        padding: 20px;
-    }
-
-    .journeyItem {
-        margin-bottom: 40px;
-    }
+    .hero { padding: 80px 5% 40px; }
+    .title { font-size: 2.5rem; }
+    .imageWrapper { width: 200px; height: 200px; }
+    .achievementsGrid { grid-template-columns: repeat(2, 1fr); }
+    .achievementNumber { font-size: 1.6rem; }
+    .team { padding: 36px 20px; }
+    .teamName { font-size: 1.5rem; }
+    .teamLogo { width: 100px; height: 100px; }
 }

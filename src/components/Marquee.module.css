@@ -1,10 +1,12 @@
 .marquee {
     width: 100%;
     overflow: hidden;
-    background: var(--color-surface);
-    padding: 25px 0;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 18px 0;
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
 }
 
 .track {
@@ -15,25 +17,19 @@
 
 .item {
     font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--color-text-main);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-@media (max-width: 768px) {
-    .item {
-        font-size: 0.9rem;
-    }
-
-    .track {
-        gap: 20px;
-    }
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.04em;
 }
 
 .dot {
     color: var(--color-primary);
     margin: 0 10px;
-    font-size: 0.6rem;
+    font-size: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .item { font-size: 0.8rem; }
+    .track { gap: 24px; }
 }

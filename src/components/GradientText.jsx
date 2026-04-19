@@ -6,7 +6,7 @@ export default function GradientText({
     children,
     className = '',
     animate = true,
-    colors = ['#00E0FF', '#006994', '#00A3D9', '#00E0FF']
+    colors = ['#0071E3', '#00D4FF', '#5E5CE6', '#0071E3']
 }) {
     const gradientStyle = {
         backgroundImage: `linear-gradient(90deg, ${colors.join(', ')})`,

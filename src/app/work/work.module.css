@@ -1,7 +1,7 @@
 .container {
     min-height: 100vh;
     background: var(--color-bg);
-    padding-top: 80px;
+    padding-top: 40px;
 }
 
 .hero {
@@ -9,160 +9,129 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 150px 8%;
-    background: var(--color-surface);
+    padding: 120px 8%;
+    background: var(--color-bg);
 }
 
 .labelBox {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .line {
-    width: 50px;
+    width: 40px;
     height: 2px;
     background: var(--color-primary);
+    border-radius: 2px;
 }
 
 .label {
     font-family: var(--font-body);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--color-primary);
     text-transform: uppercase;
-    letter-spacing: 0.3em;
-    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-weight: 600;
 }
 
 .title {
     font-family: var(--font-display);
-    font-size: clamp(4rem, 12vw, 9rem);
-    font-weight: 900;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 800;
     color: var(--color-text-main);
-    margin: 0 0 20px;
-    letter-spacing: 0.08em;
-    line-height: 0.95;
-}
-
-@media (max-width: 768px) {
-    .container {
-        padding-top: 60px;
-    }
-
-    .hero {
-        padding: 100px 5% 60px;
-        min-height: auto;
-    }
-
-    .title {
-        font-size: 3rem;
-    }
-
-    .project {
-        padding: 30px;
-    }
-
-    .projectHeader,
-    .projectFooter {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .stats {
-        width: 100%;
-        margin-top: 15px;
-    }
-
-    .stat {
-        align-items: flex-start;
-    }
+    margin: 0 0 16px;
+    letter-spacing: -0.04em;
+    line-height: 1;
 }
 
 .subtitle {
     font-family: var(--font-body);
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--color-text-muted);
     margin: 0;
-    max-width: 650px;
+    max-width: 550px;
 }
 
 .content {
-    padding: 80px 8%;
+    padding: 60px 8%;
     max-width: 1200px;
     margin: 0 auto;
 }
 
 .project {
-    background: var(--color-surface);
-    padding: 50px;
-    border-radius: 24px;
-    border: 2px solid rgba(0, 105, 148, 0.1);
-    margin-bottom: 50px;
-    transition: all 0.3s;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 36px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 20px;
+    transition: all 0.35s var(--ease-out-expo);
 }
 
 .project:hover {
-    border-color: var(--color-primary);
-    box-shadow: 0 20px 60px rgba(0, 105, 148, 0.15);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 113, 227, 0.15);
+}
+
+[data-theme="dark"] .project:hover {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+    border-color: rgba(10, 132, 255, 0.2);
 }
 
 .projectHeader {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 16px;
 }
 
 .projectTitle {
     font-family: var(--font-display);
-    font-size: 2.5rem;
-    font-weight: 900;
+    font-size: 1.8rem;
+    font-weight: 800;
     color: var(--color-text-main);
-    margin: 0 0 10px;
-    letter-spacing: 0.05em;
-    transition: all 0.3s;
+    margin: 0 0 6px;
+    letter-spacing: -0.03em;
+    transition: color 0.25s;
 }
 
 .projectRole {
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 0.8rem;
     color: var(--color-primary);
     margin: 0;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 .period {
     font-family: var(--font-body);
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: var(--color-text-muted);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .description {
     font-family: var(--font-body);
-    font-size: 1.15rem;
+    font-size: 0.95rem;
     color: var(--color-text-muted);
-    line-height: 1.8;
-    margin: 0 0 35px;
+    line-height: 1.7;
+    margin: 0 0 24px;
 }
 
-.achievements {
-    margin-bottom: 35px;
-}
+.achievements { margin-bottom: 24px; }
 
 .achievements h3 {
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--color-text-main);
-    margin: 0 0 20px;
-    letter-spacing: 0.05em;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
 }
 
 .achievements ul {
@@ -170,25 +139,28 @@
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
 }
 
 .achievements li {
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 0.85rem;
     color: var(--color-text-muted);
-    padding-left: 25px;
+    padding-left: 20px;
     position: relative;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 .achievements li::before {
-    content: '→';
+    content: '';
     position: absolute;
     left: 0;
-    color: var(--color-primary);
-    font-weight: 700;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-primary);
+    border-radius: 50%;
 }
 
 .projectFooter {
@@ -196,40 +168,39 @@
     justify-content: space-between;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 30px;
-    padding-top: 30px;
-    border-top: 2px solid rgba(0, 105, 148, 0.1);
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
 }
 
 .tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 6px;
     flex: 1;
 }
 
 .techTag {
     font-family: var(--font-body);
-    font-size: 0.85rem;
-    color: var(--color-text-main);
-    background: var(--color-bg);
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    border: 1px solid rgba(0, 105, 148, 0.1);
-    transition: all 0.3s;
-    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-solid);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    transition: all 0.3s var(--ease-out-expo);
+    cursor: default;
 }
 
 .techTag:hover {
     border-color: var(--color-primary);
-    background: var(--color-primary);
-    color: white;
+    color: var(--color-primary);
 }
 
 .stats {
     display: flex;
-    gap: 30px;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
@@ -237,81 +208,41 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 5px;
+    gap: 2px;
 }
 
 .statValue {
     font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 900;
+    font-size: 1.4rem;
+    font-weight: 800;
     color: var(--color-primary);
     line-height: 1;
+    letter-spacing: -0.03em;
 }
 
 .statLabel {
     font-family: var(--font-body);
-    font-size: 0.75rem;
+    font-size: 0.65rem;
     color: var(--color-text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     font-weight: 600;
 }
 
 @media (max-width: 768px) {
-    .content {
-        padding: 40px 5%;
-    }
-
-    .project {
-        padding: 25px;
-    }
-
-    .projectTitle {
-        font-size: 1.8rem;
-    }
-
-    .projectHeader {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .projectFooter {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .stats {
-        width: 100%;
-    }
-
-    .achievements ul {
-        grid-template-columns: 1fr;
-    }
-
-    .statValue {
-        font-size: 1.4rem;
-    }
-
-    .techTag {
-        padding: 8px 14px;
-        font-size: 0.8rem;
-    }
+    .hero { padding: 100px 5% 60px; min-height: auto; }
+    .title { font-size: 2.5rem; }
+    .content { padding: 40px 5%; }
+    .project { padding: 24px; }
+    .projectTitle { font-size: 1.4rem; }
+    .projectHeader, .projectFooter { flex-direction: column; align-items: flex-start; }
+    .stats { width: 100%; }
+    .stat { align-items: flex-start; }
+    .achievements ul { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
-    .title {
-        font-size: 2.5rem;
-    }
-
-    .project {
-        padding: 20px;
-    }
-
-    .projectTitle {
-        font-size: 1.5rem;
-    }
-
-    .description {
-        font-size: 1rem;
-    }
+    .title { font-size: 2rem; }
+    .project { padding: 20px; }
+    .description { font-size: 0.9rem; }
 }
