@@ -2,10 +2,12 @@ import { createClient } from '@supabase/supabase-js';
 import { SignJWT } from 'jose';
 import { NextResponse } from 'next/server';
 
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-);
+function getSupabase() {
+    return createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    );
+}
 
 const secret = new TextEncoder().encode(
     process.env.JWT_SECRET || 'default_secret_please_change_in_production_12345'
@@ -16,7 +18,8 @@ export async function POST(request) {
         const { email, otp } = await request.json();
 
         // 1. Verify OTP from Supabase
-        const { data, error } = await supabase
+        const sb = getSupabase();
+        const { data, error } = await sb
             .from('otp_codes')
             .select('*')
             .eq('email', email.toLowerCase())
@@ -32,7 +35,7 @@ export async function POST(request) {
         }
 
         // 2. Clear used OTP
-        await supabase
+        await sb
             .from('otp_codes')
             .delete()
             .eq('id', data.id);

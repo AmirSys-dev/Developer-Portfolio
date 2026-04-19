@@ -2,10 +2,12 @@ import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-);
+function getSupabase() {
+    return createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    );
+}
 
 const resend = new Resend(process.env.RESEND_API_KEY || 're_build_placeholder');
 
@@ -31,7 +33,7 @@ export async function POST(request) {
         const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
 
         // Store in Supabase
-        const { error: dbError } = await supabase
+        const { error: dbError } = await getSupabase()
             .from('otp_codes')
             .insert({
                 email: email.toLowerCase(),
