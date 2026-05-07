@@ -1,31 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=SF+Pro+Display:wght@300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Light Mode - Apple Clean */
-  --color-bg: #FAFAFA;
-  --color-surface: rgba(255, 255, 255, 0.72);
-  --color-surface-solid: #FFFFFF;
-  --color-text-main: #1D1D1F;
-  --color-text-secondary: #6E6E73;
-  --color-text-muted: #86868B;
+  /* Dark Mode Default - Elite Hacker / Corporate Deep */
+  --color-bg: #050505;
+  --color-surface: rgba(15, 15, 15, 0.72);
+  --color-surface-solid: #0A0A0A;
+  --color-text-main: #FFFFFF;
+  --color-text-secondary: #A1A1A6;
+  --color-text-muted: #6E6E73;
 
-  --color-primary: #0071E3;
+  /* Neon Accents */
+  --color-primary: #00FF94;
   --color-accent: #00D4FF;
-  --color-accent-2: #5E5CE6;
+  --color-accent-2: #7000FF;
 
-  --color-border: rgba(0, 0, 0, 0.06);
+  --color-border: rgba(255, 255, 255, 0.1);
 
-  /* Glassmorphism */
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.3);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --glass-blur: blur(20px);
+  /* Deep Glassmorphism */
+  --glass-bg: rgba(10, 10, 10, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 255, 148, 0.05);
+  --glass-blur: blur(24px);
 
   /* Typography */
-  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Fira Code', monospace;
 
   /* Animation */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -33,31 +35,25 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Radius */
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
-/* Dark Mode */
-[data-theme="dark"] {
-  --color-bg: #000000;
-  --color-surface: rgba(28, 28, 30, 0.72);
-  --color-surface-solid: #1C1C1E;
-  --color-text-main: #F5F5F7;
-  --color-text-secondary: #A1A1A6;
+[data-theme="light"] {
+  /* We keep light mode strictly minimal */
+  --color-bg: #F4F4F5;
+  --color-surface: rgba(255, 255, 255, 0.72);
+  --color-surface-solid: #FFFFFF;
+  --color-text-main: #1D1D1F;
+  --color-text-secondary: #6E6E73;
   --color-text-muted: #86868B;
-
-  --color-primary: #0A84FF;
-  --color-accent: #00D4FF;
-  --color-accent-2: #5E5CE6;
-
-  --color-border: rgba(255, 255, 255, 0.08);
-
-  /* Glassmorphism Dark */
-  --glass-bg: rgba(28, 28, 30, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --color-primary: #0071E3;
+  --color-border: rgba(0, 0, 0, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
 }
 
 * {
@@ -68,10 +64,15 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-bg);
 }
 
 body {
   background-color: var(--color-bg);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
   color: var(--color-text-main);
   font-family: var(--font-body);
   overflow-x: hidden;
@@ -85,7 +86,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   color: var(--color-text-main);
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
 }
 
 a {
@@ -96,11 +97,12 @@ a {
 
 a:hover {
   color: var(--color-primary);
+  text-shadow: 0 0 10px rgba(0, 255, 148, 0.4);
 }
 
 ::selection {
-  background: rgba(0, 113, 227, 0.2);
-  color: var(--color-text-main);
+  background: var(--color-primary);
+  color: #000;
 }
 
 ::-webkit-scrollbar {
@@ -128,11 +130,9 @@ img, video, canvas, svg {
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
   }
-
   body {
     -webkit-tap-highlight-color: transparent;
   }
-
   section, div, main, article, aside, header, footer, nav {
     max-width: 100vw;
   }
