@@ -8,8 +8,8 @@ export default function Footer() {
         <footer className={styles.footer}>
             <div className={styles.top}>
                 <div className={`${styles.column} ${styles.main}`}>
-                    <h4>Amiruddin Arsyad</h4>
-                    <p>15-year-old Fullstack Developer & CTO at Cexistore</p>
+                    <h4>Mr.Arsyad</h4>
+                    <p>Elite Programmer & Student @ SMK Paduka Tuan Segamat</p>
                 </div>
 
                 <div className={styles.column}>
@@ -35,7 +35,7 @@ export default function Footer() {
                         <a href="https://tiktok.com/@hiorblx" target="_blank" rel="noopener noreferrer" className={styles.link}>
                             <Music2 size={14} /> TikTok
                         </a>
-                        <a href="mailto:cexistoreteam@gmail.com" className={styles.link}>
+                        <a href="mailto:amirsyse@gmail.com" className={styles.link}>
                             <Mail size={14} /> Email
                         </a>
                     </div>
@@ -44,7 +44,7 @@ export default function Footer() {
 
             <div className={styles.bottom}>
                 <div className={styles.copy}>
-                    &copy; 2026 Amiruddin Arsyad. All rights reserved.
+                    &copy; 2026 Muhammad Amiruddin (Mr.Arsyad). All rights reserved.
                 </div>
             </div>
         </footer>

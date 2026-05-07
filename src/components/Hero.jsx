@@ -32,9 +32,9 @@ export default function Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    Amiruddin
+                    Muhammad
                     <br />
-                    <span className={styles.lastName}>Arsyad</span>
+                    <span className={styles.lastName}>Amiruddin</span>
                 </motion.h1>
 
                 <motion.p
@@ -44,7 +44,7 @@ export default function Hero() {
                     transition={{ delay: 0.6, duration: 0.8 }}
                 >
                     <TypewriterText
-                        texts={['Fullstack Developer', 'CTO at Cexistore', 'Builder', 'Creator']}
+                        texts={['Elite Programmer', 'Student @ SMK Paduka Tuan Segamat', 'Google-Level Corporate Skills', 'Friendly Builder', 'Badminton Enthusiast']}
                         speed={80}
                         pauseDuration={1500}
                     />
@@ -58,21 +58,21 @@ export default function Hero() {
                 >
                     <div className={styles.statItem}>
                         <span className={styles.statNum}>
-                            <AnimatedCounter end={33} suffix="K+" duration={2} />
+                            <AnimatedCounter end={99} suffix="+" duration={2} />
                         </span>
-                        <span className={styles.statLabel}>Lines</span>
+                        <span className={styles.statLabel}>Projects Built</span>
                     </div>
                     <div className={styles.statDivider} />
                     <div className={styles.statItem}>
                         <span className={styles.statNum}>
-                            <AnimatedCounter end={2} suffix="M+" duration={2} />
+                            <AnimatedCounter end={100} suffix="%" duration={2} />
                         </span>
-                        <span className={styles.statLabel}>Messages</span>
+                        <span className={styles.statLabel}>Google-Tier Code</span>
                     </div>
                     <div className={styles.statDivider} />
                     <div className={styles.statItem}>
-                        <span className={styles.statNum}>15</span>
-                        <span className={styles.statLabel}>Years Old</span>
+                        <span className={styles.statNum}>No.1</span>
+                        <span className={styles.statLabel}>In Segamat</span>
                     </div>
                 </motion.div>
             </div>

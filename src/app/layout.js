@@ -8,36 +8,36 @@ import ClientProviders from '@/components/ClientProviders';
 
 export const metadata = {
     title: {
-        default: 'Amiruddin - Full-Stack Developer & CTO',
-        template: '%s | Amiruddin Portfolio'
+        default: 'Mr.Arsyad - Elite Programmer & Student',
+        template: '%s | Mr.Arsyad Portfolio'
     },
-    description: '15-year-old Full-Stack Developer, CTO at Cexistore. Building production apps with Next.js, Kubernetes, and Machine Learning.',
-    keywords: ['Amiruddin', 'Full-Stack Developer', 'CTO', 'Next.js', 'Kubernetes', 'Machine Learning', 'E-commerce', 'Web Development'],
-    authors: [{ name: 'Amiruddin' }],
-    creator: 'Amiruddin',
-    metadataBase: new URL('https://amiruddin.dev'),
+    description: 'Muhammad Amiruddin (Mr.Arsyad), an elite Programmer from Segamat, Student at SMK Paduka Tuan Segamat. Skills rivaling corporate Google, creating top-tier projects.',
+    keywords: ['Muhammad Amiruddin', 'Mr.Arsyad', 'Programmer', 'Segamat', 'SMK Paduka Tuan Segamat', 'Software Engineer', 'Web Development'],
+    authors: [{ name: 'Muhammad Amiruddin (Mr.Arsyad)' }],
+    creator: 'Mr.Arsyad',
+    metadataBase: new URL('https://arsyad.dev'),
     manifest: '/manifest.json',
     openGraph: {
         type: 'website',
         locale: 'en_US',
-        url: 'https://amiruddin.dev',
-        siteName: 'Amiruddin Portfolio',
-        title: 'Amiruddin - Full-Stack Developer & CTO',
-        description: '15-year-old Full-Stack Developer, CTO at Cexistore. Building production apps with Next.js, Kubernetes, and Machine Learning.',
+        url: 'https://arsyad.dev',
+        siteName: 'Mr.Arsyad Portfolio',
+        title: 'Mr.Arsyad - Elite Programmer & Student',
+        description: 'Muhammad Amiruddin (Mr.Arsyad), an elite Programmer from Segamat, Student at SMK Paduka Tuan Segamat. Skills rivaling corporate Google.',
         images: [
             {
                 url: '/og-image.jpg',
                 width: 1200,
                 height: 630,
-                alt: 'Amiruddin Portfolio'
+                alt: 'Mr.Arsyad Portfolio'
             }
         ]
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Amiruddin - Full-Stack Developer & CTO',
-        description: '15-year-old Full-Stack Developer, CTO at Cexistore. Building production apps with Next.js, Kubernetes, and Machine Learning.',
-        creator: '@amir1dev',
+        title: 'Mr.Arsyad - Elite Programmer & Student',
+        description: 'Muhammad Amiruddin (Mr.Arsyad), an elite Programmer from Segamat, Student at SMK Paduka Tuan Segamat.',
+        creator: '@mrarsyad',
         images: ['/og-image.jpg']
     },
     robots: {

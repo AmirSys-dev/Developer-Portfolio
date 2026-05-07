@@ -6,10 +6,10 @@ import { Code2, MessageSquare, Users, Zap } from 'lucide-react';
 import TiltCard from './TiltCard';
 
 const stats = [
-    { label: 'Lines of Code', value: 33000, suffix: '+', icon: Code2 },
-    { label: 'Messages Processed', value: 2000000, suffix: '+', icon: MessageSquare },
-    { label: 'Team Members', value: 3, suffix: '', icon: Users },
-    { label: 'Years Old', value: 15, suffix: '', icon: Zap }
+    { label: 'Projects Built', value: 99, suffix: '+', icon: Code2 },
+    { label: 'Google-Tier Skills', value: 100, suffix: '%', icon: Zap },
+    { label: 'Badminton Matches', value: 500, suffix: '+', icon: Users },
+    { label: 'Hours Coding', value: 10000, suffix: '+', icon: MessageSquare }
 ];
 
 function CountUp({ end, duration = 2, suffix = '' }) {

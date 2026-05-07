@@ -7,11 +7,11 @@ const skills = [
     'NODE.JS',
     'REACT',
     'NEXT.JS',
-    'TELEGRAM BOT',
-    'KUBERNETES',
-    'DOCKER',
-    'PTERODACTYL',
-    'CEXISTORE'
+    'PYTHON',
+    'C++',
+    'ESP8266 & IoT',
+    'BASH & LINUX',
+    'CYBERSECURITY'
 ];
 
 export default function Marquee() {
