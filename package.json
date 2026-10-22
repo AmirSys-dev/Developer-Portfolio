@@ -27,6 +27,6 @@
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.0.0",
     "eslint": "^8",
-    "eslint-config-next": "14.1.0"
+    "eslint-config-next": "16.2.5"
   }
 }
